@@ -61,9 +61,24 @@ deployed as a static site via GitHub Pages with a custom domain.
 - Regenerating the map from QGIS will overwrite `Aqueduct.html` and
   `data/*.js` — re-apply any manual fixes (e.g. `pdfs/` path prefixes,
   the pinch-zoom viewport fix, the custom home/reset-view control, the
-  hover-tooltip styling on the map's Leaflet controls, and the `Year`
-  field's `.toLocaleString()` → `.toString()` fix, below) after a
-  re-export.
+  hover-tooltip styling on the map's Leaflet controls, the `Year`
+  field's `.toLocaleString()` → `.toString()` fix, and the TBT/performance
+  patch below) after a re-export.
+- **Performance patch (2026-09-09, re-apply after QGIS re-export):** all
+  `<script src>` tags in `Aqueduct.html` (vendor + `data/*.js`) carry
+  `defer`; the big inline map-init `<script>` is wrapped in
+  `document.addEventListener('DOMContentLoaded', function() { ... });`
+  so it still runs after the deferred scripts set up their globals. That
+  wrapping turns `var map = L.map(...)` from an implicit global into a
+  function-local variable, which breaks `js/labels.js` (it references a
+  bare, unscoped `map`) — the fix is one extra line right after `var map =
+  L.map(...)`: `window.map = map;`. Don't drop that line if re-applying
+  this patch by hand. `index.html`'s map `<iframe>` also has
+  `loading="lazy"` (the `.map-container` div already reserves `height:
+  80vh` with a "Loading map…" placeholder, so this causes no layout
+  shift). `js/leaflet-measure.js` was replaced with a `terser`-minified
+  build of the same code (237KB → 106KB) — no version/behavior change,
+  just re-minify from source if re-vendoring it.
 - The Bibliography (`<ol>` inside the collapsible `<details>` in index.html)
   is a single merged list, sorted chronologically oldest → newest. Each entry
   that has a matching local PDF starts with a title-link line

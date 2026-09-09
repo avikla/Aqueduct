@@ -53,36 +53,37 @@
     <body>
         <div id="map">
         </div>
-        <script src="js/qgis2web_expressions.js"></script>
-        <script src="js/leaflet.js"></script>
-        <script src="js/L.Control.Layers.Tree.min.js"></script>
-        <script src="js/multi-style-layer.js"></script>
-        <script src="js/leaflet-svg-shape-markers.min.js"></script>
-        <script src="js/leaflet.rotatedMarker.js"></script>
-        <script src="js/leaflet.pattern.js"></script>
-        <script src="js/leaflet-hash.js"></script>
-        <script src="js/Autolinker.min.js"></script>
-        <script src="js/rbush.min.js"></script>
-        <script src="js/labelgun.min.js"></script>
-        <script src="js/labels.js"></script>
-        <script src="js/leaflet-control-geocoder.Geocoder.js"></script>
-        <script src="js/leaflet-measure.js"></script>
-        <script src="data/KuzeivatoArrub_2.js"></script>
-        <script src="data/FuredistoArrub_3.js"></script>
-        <script src="data/ArrubtoSolomon_4.js"></script>
-        <script src="data/BiyartoSolomon_5.js"></script>
-        <script src="data/South_6.js"></script>
-        <script src="data/Central_7.js"></script>
-        <script src="data/North_8.js"></script>
-        <script src="data/Estimatepath_9.js"></script>
-        <script src="data/Knownpath_10.js"></script>
-        <script src="data/SiphonBridge_11.js"></script>
-        <script src="data/Tunnels_12.js"></script>
-        <script src="data/Shafts_13.js"></script>
-        <script src="data/Pools_14.js"></script>
-        <script src="data/DigsArticles_15.js"></script>
-        <script src="data/Places_16.js"></script>
+        <script src="js/qgis2web_expressions.js" defer></script>
+        <script src="js/leaflet.js" defer></script>
+        <script src="js/L.Control.Layers.Tree.min.js" defer></script>
+        <script src="js/multi-style-layer.js" defer></script>
+        <script src="js/leaflet-svg-shape-markers.min.js" defer></script>
+        <script src="js/leaflet.rotatedMarker.js" defer></script>
+        <script src="js/leaflet.pattern.js" defer></script>
+        <script src="js/leaflet-hash.js" defer></script>
+        <script src="js/Autolinker.min.js" defer></script>
+        <script src="js/rbush.min.js" defer></script>
+        <script src="js/labelgun.min.js" defer></script>
+        <script src="js/labels.js" defer></script>
+        <script src="js/leaflet-control-geocoder.Geocoder.js" defer></script>
+        <script src="js/leaflet-measure.js" defer></script>
+        <script src="data/KuzeivatoArrub_2.js" defer></script>
+        <script src="data/FuredistoArrub_3.js" defer></script>
+        <script src="data/ArrubtoSolomon_4.js" defer></script>
+        <script src="data/BiyartoSolomon_5.js" defer></script>
+        <script src="data/South_6.js" defer></script>
+        <script src="data/Central_7.js" defer></script>
+        <script src="data/North_8.js" defer></script>
+        <script src="data/Estimatepath_9.js" defer></script>
+        <script src="data/Knownpath_10.js" defer></script>
+        <script src="data/SiphonBridge_11.js" defer></script>
+        <script src="data/Tunnels_12.js" defer></script>
+        <script src="data/Shafts_13.js" defer></script>
+        <script src="data/Pools_14.js" defer></script>
+        <script src="data/DigsArticles_15.js" defer></script>
+        <script src="data/Places_16.js" defer></script>
         <script>
+        document.addEventListener('DOMContentLoaded', function() {
         var highlightLayer;
         function highlightFeature(e) {
             highlightLayer = e.target;
@@ -101,6 +102,7 @@
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
         })
+        window.map = map; // labels.js references a bare global `map`
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/tomchadwin/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -1328,6 +1330,7 @@
         });
         map.on("layerremove", function(){
             resetLabels([layer_Estimatepath_9,layer_SiphonBridge_11,layer_Tunnels_12,layer_Shafts_13,layer_Pools_14,layer_DigsArticles_15,layer_Places_16]);
+        });
         });
         </script>
     </body>
