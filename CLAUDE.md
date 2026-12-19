@@ -71,7 +71,8 @@ deployed as a static site via GitHub Pages with a custom domain.
   as the first argument of `L.control.layers.tree(...)` so the backgrounds
   are radio buttons. The two backgrounds were removed from `overlaysTree`,
   and the `map.addLayer(layer_GoogleMapsStandard_0)` call was dropped so
-  only Outdoors loads at start.
+  only Outdoors loads at start. The Upper/Lower groups in
+  `overlaysTree` carry `collapsed: true` so they start folded.
 - **Map label patch (2026-12-19, re-apply after QGIS re-export):** in
   `Aqueduct.html`, a `.leaflet-tooltip` white text outline keeps labels
   readable on satellite, and each name is labelled once: tunnels are
