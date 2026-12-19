@@ -27,6 +27,12 @@
         .home-view-link:hover {
             background-color: #00646a !important;
         }
+        /* white outline keeps map labels readable on satellite imagery */
+        .leaflet-tooltip {
+            font-weight: 600;
+            text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff,
+                0 0 3px #fff, 0 0 4px #fff;
+        }
         [data-tooltip] { position: relative; }
         [data-tooltip]::after {
             content: attr(data-tooltip);
@@ -1267,7 +1273,11 @@
               i++;
         });
         var i = 0;
+        // multiStyle draws every tunnel twice (outline + fill): label only the first copy
+        var labelledTunnels = [];
         layer_Tunnels_12.eachLayer(function(layer) {
+            if (labelledTunnels.indexOf(layer.feature) !== -1) { return; }
+            labelledTunnels.push(layer.feature);
             var context = {
                 feature: layer.feature,
                 variables: {}
@@ -1306,7 +1316,14 @@
               i++;
         });
         var i = 0;
+        // Show each name once: skip digs whose tunnel/pool is already labelled by
+        // its own layer, and repeats of the same dig name. Popups are unaffected.
+        var labelledDigs = ['Biyar Tunnel', 'Armon Hanatziv', 'Dahr-Baku', 'North Arrub', 'Central Arrub',
+            'South Arrub', 'Central Solomon pool', 'Lower Solomon pool', 'Mamila pool'];
         layer_DigsArticles_15.eachLayer(function(layer) {
+            var digName = (layer.feature.properties['English_Name'] || '').trim();
+            if (labelledDigs.indexOf(digName) !== -1) { return; }
+            labelledDigs.push(digName);
             var context = {
                 feature: layer.feature,
                 variables: {}

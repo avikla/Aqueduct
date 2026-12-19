@@ -72,6 +72,15 @@ deployed as a static site via GitHub Pages with a custom domain.
   are radio buttons. The two backgrounds were removed from `overlaysTree`,
   and the `map.addLayer(layer_GoogleMapsStandard_0)` call was dropped so
   only Outdoors loads at start.
+- **Map label patch (2026-12-19, re-apply after QGIS re-export):** in
+  `Aqueduct.html`, a `.leaflet-tooltip` white text outline keeps labels
+  readable on satellite, and each name is labelled once: tunnels are
+  labelled on the first of their two `multiStyle` copies (outline + fill),
+  and `labelledDigs` skips digs already named by the tunnel/pool layer plus
+  repeated dig names (e.g. Tom Powers). When adding a dig marker for an
+  already-labelled tunnel or pool, add its `English_Name` to that list.
+  `data/Tunnels_12.js` also has "Armon Hanatziv Tunnel" hand-corrected: the
+  export cuts it to 20 characters ("...Tunne"), likely the field length.
 - **Performance patch (2026-09-09, re-apply after QGIS re-export):** all
   `<script src>` tags in `Aqueduct.html` (vendor + `data/*.js`) carry
   `defer`; the big inline map-init `<script>` is wrapped in
