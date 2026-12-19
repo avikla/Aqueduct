@@ -212,7 +212,15 @@
             maxNativeZoom: 19
         });
         layer_GoogleMapsStandard_0;
-        map.addLayer(layer_GoogleMapsStandard_0);
+        var layer_Satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            pane: 'pane_GoogleMapsStandard_0',
+            opacity: 1.0,
+            attribution: 'Imagery &copy; Esri and contributors',
+            minZoom: 1,
+            maxZoom: 28,
+            minNativeZoom: 0,
+            maxNativeZoom: 18
+        });
         map.createPane('pane_Thunderforest_Outdoors_10M_1');
         map.getPane('pane_Thunderforest_Outdoors_10M_1').style.zIndex = 401;
         var layer_Thunderforest_Outdoors_10M_1 = L.tileLayer('https://tile.thunderforest.com/outdoors/{z}/{x}/{y}.png?apikey=386c32cff2054200938311a45cdfdbd8', {
@@ -1203,10 +1211,12 @@
             {label: '<img src="legend/BiyartoSolomon_5.png" /> Biyar to Solomon', layer: layer_BiyartoSolomon_5},
             {label: '<img src="legend/ArrubtoSolomon_4.png" /> Arrub to Solomon', layer: layer_ArrubtoSolomon_4},
             {label: '<img src="legend/FuredistoArrub_3.png" /> Furedis to Arrub', layer: layer_FuredistoArrub_3},
-            {label: '<img src="legend/KuzeivatoArrub_2.png" /> Kuzeiva to Arrub', layer: layer_KuzeivatoArrub_2},
-            {label: "Thunderforest_Outdoors_10M", layer: layer_Thunderforest_Outdoors_10M_1, radioGroup: 'bm' },
-            {label: "Google Maps Standard", layer: layer_GoogleMapsStandard_0},]
-        var lay = L.control.layers.tree(null, overlaysTree,{
+            {label: '<img src="legend/KuzeivatoArrub_2.png" /> Kuzeiva to Arrub', layer: layer_KuzeivatoArrub_2},]
+        var baseTree = [
+            {label: 'Outdoors map', layer: layer_Thunderforest_Outdoors_10M_1},
+            {label: 'Google map', layer: layer_GoogleMapsStandard_0},
+            {label: 'Satellite', layer: layer_Satellite},]
+        var lay = L.control.layers.tree(baseTree, overlaysTree,{
             //namedToggle: true,
             //selectorBack: false,
             //closedSymbol: '&#8862; &#x1f5c0;',

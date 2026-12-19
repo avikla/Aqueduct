@@ -64,6 +64,14 @@ deployed as a static site via GitHub Pages with a custom domain.
   hover-tooltip styling on the map's Leaflet controls, the `Year`
   field's `.toLocaleString()` → `.toString()` fix, and the TBT/performance
   patch below) after a re-export.
+- **Satellite / base map picker (2026-12-19, re-apply after QGIS
+  re-export):** `Aqueduct.html` defines `layer_Satellite` (Esri World
+  Imagery, no API key; keep its attribution, Esri requires it) right after
+  the Google layer, and passes a `baseTree` (Outdoors / Google / Satellite)
+  as the first argument of `L.control.layers.tree(...)` so the backgrounds
+  are radio buttons. The two backgrounds were removed from `overlaysTree`,
+  and the `map.addLayer(layer_GoogleMapsStandard_0)` call was dropped so
+  only Outdoors loads at start.
 - **Performance patch (2026-09-09, re-apply after QGIS re-export):** all
   `<script src>` tags in `Aqueduct.html` (vendor + `data/*.js`) carry
   `defer`; the big inline map-init `<script>` is wrapped in
