@@ -100,6 +100,10 @@ deployed as a static site via GitHub Pages with a custom domain.
   Channel 2 false start, Dry tunnel exit and Section A / B were moved onto the
   Silowan Channel line on purpose (2026-12-26): the video draws Channel 2 about
   16 m from the spring it starts at. Do not re-trace them from the video.
+  "Silowan Channel" south of Section A / B was redrawn from the video on
+  2026-12-26 (`data/Tunnels_12.js` and `Layer 07.shp`): it matches the plan in
+  `pdfs/2011 Silowan.pdf` to about 4 m; the older line was up to ~38 m off it.
+  North of that point is the original line, which already matched the plan.
   Popup photos: a `Photo` property (HTML with credit and licence) shown by the
   `Photo` row, plus the `.popup-photo` rule. Keep `loading="lazy"`: popups are
   built at page load, so without it every photo downloads at once.
