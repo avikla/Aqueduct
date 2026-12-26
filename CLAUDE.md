@@ -98,6 +98,8 @@ deployed as a static site via GitHub Pages with a custom domain.
   Popup photos: a `Photo` property (HTML with credit and licence) shown by the
   `Photo` row, plus the `.popup-photo` rule. Keep `loading="lazy"`: popups are
   built at page load, so without it every photo downloads at once.
+  `false-start-*.jpg` are from HolyLandPhotos.org (copyrighted, credit required;
+  5 or more of its images on one site need express permission).
 - **Hover fix (2026-12-26, re-apply after QGIS re-export):**
   `js/multi-style-layer.js` has a hand-added `resetStyle` override. Without it,
   layers drawn twice (e.g. tunnels) stay default blue after a mouse hover.
