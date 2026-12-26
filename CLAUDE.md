@@ -82,6 +82,25 @@ deployed as a static site via GitHub Pages with a custom domain.
   already-labelled tunnel or pool, add its `English_Name` to that list.
   `data/Tunnels_12.js` also has "Armon Hanatziv Tunnel" hand-corrected: the
   export cuts it to 20 characters ("...Tunne"), likely the field length.
+- **Gihon water system (2026-12-26, re-apply after QGIS re-export):**
+  `data/GihonSystem_17.js` holds 23 features traced from the HolyLandSite
+  video (`19rGkDXx2QA`), split by `Group` into four toggles, coloured by
+  `Period`. It is hand-made, not a qgis2web export. In `Aqueduct.html` it
+  needs the `<script>` tag, the block starting "Gihon water system, traced
+  from", the `overlaysTree` group, the `.css_GihonSystem_17` rule, and the
+  Photo/Date/Info/Source rows in `pop_Tunnels_12` and `pop_Pools_14` (used by
+  Hezekiah Tunnel, Silowan Channel and Silowan Pool only). Positions were
+  fitted to Esri imagery (about 1-3 m error on the imagery fit). The same
+  features are in `Aqueduct-Latest` as `Gihon_Areas/Lines/Points` in
+  `Aqueduct.gpkg`. "Hezekiah Tunnel" in
+  `data/Tunnels_12.js` and `Layer 07.shp` was redrawn from the same video
+  (scene at 29:57) on 2026-12-26; the older line was up to ~43 m off it.
+  Popup photos: a `Photo` property (HTML with credit and licence) shown by the
+  `Photo` row, plus the `.popup-photo` rule. Keep `loading="lazy"`: popups are
+  built at page load, so without it every photo downloads at once.
+- **Hover fix (2026-12-26, re-apply after QGIS re-export):**
+  `js/multi-style-layer.js` has a hand-added `resetStyle` override. Without it,
+  layers drawn twice (e.g. tunnels) stay default blue after a mouse hover.
 - **Performance patch (2026-09-09, re-apply after QGIS re-export):** all
   `<script src>` tags in `Aqueduct.html` (vendor + `data/*.js`) carry
   `defer`; the big inline map-init `<script>` is wrapped in
@@ -164,6 +183,13 @@ deployed as a static site via GitHub Pages with a custom domain.
   have a geometry" error. Always add point features from the map
   canvas's **Add Point Feature** tool instead (Digitizing Toolbar), which
   sets geometry and attributes together in one step.
+
+- Leaflet anchors a line/polygon's permanent tooltip at the zoom it was added
+  in, which is tens of metres off once zoomed in, and `getCenter()` is stale
+  during `zoomend`. Set the tooltip position from the coordinates instead
+  (`gihonLabelAt` in `Aqueduct.html`).
+- Saving a `.qgz` from headless PyQGIS drops GUI-only sections (saved view,
+  docks, legend). Insert new layers into the original XML instead.
 
 ## Deployment
 GitHub Pages, custom domain via `CNAME` → `jerusalem.meteor.co.il`.

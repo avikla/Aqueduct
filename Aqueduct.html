@@ -33,6 +33,8 @@
             text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff,
                 0 0 3px #fff, 0 0 4px #fff;
         }
+        .popup-photo { width: 240px; max-width: 100%; height: 160px; object-fit: cover; }
+        .css_GihonSystem_17 { font: 600 12px 'Open Sans', sans-serif; color: #323232; }
         [data-tooltip] { position: relative; }
         [data-tooltip]::after {
             content: attr(data-tooltip);
@@ -88,6 +90,7 @@
         <script src="data/Pools_14.js" defer></script>
         <script src="data/DigsArticles_15.js" defer></script>
         <script src="data/Places_16.js" defer></script>
+        <script src="data/GihonSystem_17.js" defer></script>
         <script>
         document.addEventListener('DOMContentLoaded', function() {
         var highlightLayer;
@@ -864,6 +867,18 @@
                     <tr>\
                         <td class="visible-with-data" id="Length_m"colspan="2"><strong>Length_m</strong><br />' + (feature.properties['Length_m'] !== null ? autolinker.link(feature.properties['Length_m'].toLocaleString()) : '') + '</td>\
                     </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Photo" colspan="2">' + (feature.properties['Photo'] || '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Date" colspan="2"><strong>Date built:</strong><br />' + (feature.properties['Date'] || '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Info" colspan="2"><strong>About:</strong><br />' + (feature.properties['Info'] || '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Source" colspan="2"><strong>Source:</strong><br />' + (feature.properties['Source'] || '') + '</td>\
+                    </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
 			layer.on('popupopen', function(e) {
@@ -1006,6 +1021,18 @@
                     </tr>\
                     <tr>\
                         <td class="visible-with-data" id="Depth"colspan="2"><strong>Depth (m):</strong><br />' + (feature.properties['Depth'] !== null ? autolinker.link(feature.properties['Depth'].toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Photo" colspan="2">' + (feature.properties['Photo'] || '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Date" colspan="2"><strong>Date built:</strong><br />' + (feature.properties['Date'] || '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Info" colspan="2"><strong>About:</strong><br />' + (feature.properties['Info'] || '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Source" colspan="2"><strong>Source:</strong><br />' + (feature.properties['Source'] || '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -1200,12 +1227,117 @@
         .className += ' fa fa-search';
         document.getElementsByClassName('leaflet-control-geocoder-icon')[0]
         .title += 'Search for a place';
+        // Gihon water system, traced from the HolyLandSite video (hand-added, not a QGIS export)
+        var gihonColors = {Canaanite: '#c65102', Iron: '#1565c0', Byzantine: '#00897b', Water: '#00b8d4', Undated: '#616161'};
+        function pop_GihonSystem_17(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (var i in e.target._eventParents) {
+                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
+                            e.target._eventParents[i].resetStyle(e.target);
+                        }
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <td class="visible-with-data" id="Name_EN" colspan="2"><strong>Name English:</strong><br />' + (feature.properties['Name_EN'] || '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Name_HE" colspan="2"><strong>Name Hebrew:</strong><br />' + (feature.properties['Name_HE'] || '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Photo" colspan="2">' + (feature.properties['Photo'] || '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Date" colspan="2"><strong>Date built:</strong><br />' + (feature.properties['Date'] || '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Info" colspan="2"><strong>About:</strong><br />' + (feature.properties['Info'] || '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Source" colspan="2"><strong>Source:</strong><br />' + (feature.properties['Source'] || '') + '</td>\
+                    </tr>\
+                </table>';
+            layer.bindPopup(removeEmptyRowsFromPopupContent(popupContent, feature), { maxHeight: 400 });
+            layer.bindTooltip(feature.properties['Name_EN'], {permanent: true, direction: 'right', offset: [6, 0], className: 'css_GihonSystem_17'});
+            // label anchor: the point itself, the middle vertex of a line, or the centre of an area
+            var latlngs = layer.getLatLngs ? layer.getLatLngs() : null;
+            if (latlngs && Array.isArray(latlngs[0])) { latlngs = latlngs[0]; }
+            layer.gihonLabelAt = !latlngs ? layer.getLatLng() :
+                feature.geometry.type === 'Polygon' ? layer.getBounds().getCenter() : latlngs[Math.floor(latlngs.length / 2)];
+        }
+        function style_GihonSystem_17(feature) {
+            var color = gihonColors[feature.properties['Period']];
+            var type = feature.geometry.type;
+            if (type === 'Point') {
+                return {pane: 'pane_GihonSystem_17', radius: 6, color: '#ffffff', weight: 2, opacity: 1, fillColor: color, fillOpacity: 1};
+            }
+            if (type === 'Polygon') {
+                return {pane: 'pane_GihonSystem_17', color: color, weight: 2, opacity: 1, fillColor: color, fillOpacity: 0.35};
+            }
+            return {pane: 'pane_GihonSystem_17', color: color, weight: 5, opacity: 1, lineCap: 'round', lineJoin: 'round',
+                dashArray: feature.properties['Period'] === 'Undated' ? '4 8' : null};
+        }
+        map.createPane('pane_GihonSystem_17');
+        map.getPane('pane_GihonSystem_17').style.zIndex = 417;
+        function gihonLayer(group) {
+            return new L.geoJson(json_GihonSystem_17, {
+                pane: 'pane_GihonSystem_17',
+                filter: function (feature) { return feature.properties['Group'] === group; },
+                onEachFeature: pop_GihonSystem_17,
+                style: style_GihonSystem_17,
+                pointToLayer: function (feature, latlng) { return L.circleMarker(latlng, style_GihonSystem_17(feature)); }
+            });
+        }
+        var layer_GihonWalls_17 = gihonLayer('Walls');
+        var layer_GihonTunnels_17 = gihonLayer('Tunnels');
+        var layer_GihonWater_17 = gihonLayer('Water');
+        var layer_GihonFeatures_17 = gihonLayer('Features');
+        // top to bottom, so small features stay clickable above the large areas
+        var gihonLayers = [layer_GihonFeatures_17, layer_GihonWater_17, layer_GihonTunnels_17, layer_GihonWalls_17];
+        // Labels only from zoom 17; where they would overlap, the one lower in the stack is hidden
+        function updateGihonLabels() {
+            var kept = [];
+            // too small to read in the overview
+            map.getPane('pane_GihonSystem_17').style.display = map.getZoom() < 15 ? 'none' : '';
+            gihonLayers.forEach(function (group) {
+                if (!map.hasLayer(group)) { return; }
+                group.eachLayer(function (layer) {
+                    var el = layer.getTooltip() && layer.getTooltip().getElement();
+                    if (!el) { return; }
+                    // Leaflet fixes the label position at the zoom it was added, which is metres off once zoomed in
+                    layer.getTooltip().setLatLng(layer.gihonLabelAt);
+                    var r = el.getBoundingClientRect();
+                    var show = map.getZoom() >= 17 && !kept.some(function (k) {
+                        return r.left < k.right && r.right > k.left && r.top < k.bottom && r.bottom > k.top;
+                    });
+                    if (show) { kept.push(r); }
+                    el.style.visibility = show ? 'visible' : 'hidden';
+                });
+            });
+        }
+        gihonLayers.forEach(function (group) {
+            group.on('add', function () {
+                gihonLayers.forEach(function (g) { if (map.hasLayer(g)) { g.bringToBack(); } });
+                updateGihonLabels();
+            });
+            group.on('remove', updateGihonLabels);
+        });
+        [layer_GihonTunnels_17, layer_GihonWater_17, layer_GihonFeatures_17].forEach(function (g) { map.addLayer(g); });
+        map.on('zoomend', updateGihonLabels);
         var overlaysTree = [
             {label: '<img src="legend/Places_16.png" /> Places', layer: layer_Places_16},
             {label: '<img src="legend/DigsArticles_15.png" /> Digs-Articles', layer: layer_DigsArticles_15},
             {label: '<img src="legend/Pools_14.png" /> Pools', layer: layer_Pools_14},
             {label: '<img src="legend/Shafts_13.png" /> Shafts', layer: layer_Shafts_13},
             {label: '<img src="legend/Tunnels_12.png" /> Tunnels', layer: layer_Tunnels_12},
+        {label: '<b>Gihon water system</b>', selectAllCheckbox: true, collapsed: true, children: [
+            {label: 'Tunnels and channels', layer: layer_GihonTunnels_17},
+            {label: 'Spring, shaft and pools', layer: layer_GihonWater_17},
+            {label: 'Points in the tunnels', layer: layer_GihonFeatures_17},
+            {label: 'Walls and towers<br /><span style="display:inline-block;width:12px;height:12px;background:#c65102;border-radius:2px"></span> Canaanite <span style="display:inline-block;width:12px;height:12px;background:#1565c0;border-radius:2px"></span> First Temple<br /><span style="display:inline-block;width:12px;height:12px;background:#00897b;border-radius:2px"></span> Byzantine <span style="display:inline-block;width:12px;height:12px;background:#616161;border-radius:2px"></span> Undated', layer: layer_GihonWalls_17},]},
         {label: '<b>Upper Aqueduct</b>', selectAllCheckbox: true, collapsed: true, children: [
             {label: '<img src="legend/SiphonBridge_11.png" /> Siphon, Bridge', layer: layer_SiphonBridge_11},
             {label: '<img src="legend/Knownpath_10.png" /> Known path', layer: layer_Knownpath_10},
