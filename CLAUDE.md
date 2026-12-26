@@ -83,7 +83,7 @@ deployed as a static site via GitHub Pages with a custom domain.
   `data/Tunnels_12.js` also has "Armon Hanatziv Tunnel" hand-corrected: the
   export cuts it to 20 characters ("...Tunne"), likely the field length.
 - **Gihon water system (2026-12-26, re-apply after QGIS re-export):**
-  `data/GihonSystem_17.js` holds 23 features traced from the HolyLandSite
+  `data/GihonSystem_17.js` holds 37 features traced from the HolyLandSite
   video (`19rGkDXx2QA`), split by `Group` into four toggles, coloured by
   `Period`. It is hand-made, not a qgis2web export. In `Aqueduct.html` it
   needs the `<script>` tag, the block starting "Gihon water system, traced

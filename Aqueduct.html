@@ -1297,13 +1297,13 @@
         var layer_GihonFeatures_17 = gihonLayer('Features');
         // top to bottom, so small features stay clickable above the large areas
         var gihonLayers = [layer_GihonFeatures_17, layer_GihonWater_17, layer_GihonTunnels_17, layer_GihonWalls_17];
-        // Labels only from zoom 17; where they would overlap, the one lower in the stack is hidden
+        // Labels only from zoom 17; where they would overlap, the later one is hidden
         function updateGihonLabels() {
             var kept = [];
             // too small to read in the overview
             map.getPane('pane_GihonSystem_17').style.display = map.getZoom() < 15 ? 'none' : '';
-            gihonLayers.forEach(function (group) {
-                if (!map.hasLayer(group)) { return; }
+            [layer_GihonWater_17].concat(gihonLayers).forEach(function (group, i) { // the spring's group gets first pick
+                if (!map.hasLayer(group) || (i && group === layer_GihonWater_17)) { return; }
                 group.eachLayer(function (layer) {
                     var el = layer.getTooltip() && layer.getTooltip().getElement();
                     if (!el) { return; }
@@ -1321,6 +1321,8 @@
         gihonLayers.forEach(function (group) {
             group.on('add', function () {
                 gihonLayers.forEach(function (g) { if (map.hasLayer(g)) { g.bringToBack(); } });
+                // the large pool would otherwise cover Tunnel 5
+                layer_GihonWater_17.eachLayer(function (l) { if (map.hasLayer(l) && l.feature.properties.Name_EN === 'Rock-cut pool') { l.bringToBack(); } });
                 updateGihonLabels();
             });
             group.on('remove', updateGihonLabels);
@@ -1336,8 +1338,8 @@
         {label: '<b>Gihon water system</b>', selectAllCheckbox: true, collapsed: true, children: [
             {label: 'Tunnels and channels', layer: layer_GihonTunnels_17},
             {label: 'Spring, shaft and pools', layer: layer_GihonWater_17},
-            {label: 'Points in the tunnels', layer: layer_GihonFeatures_17},
-            {label: 'Walls and towers<br /><span style="display:inline-block;width:12px;height:12px;background:#c65102;border-radius:2px"></span> Canaanite <span style="display:inline-block;width:12px;height:12px;background:#1565c0;border-radius:2px"></span> First Temple<br /><span style="display:inline-block;width:12px;height:12px;background:#00897b;border-radius:2px"></span> Byzantine <span style="display:inline-block;width:12px;height:12px;background:#616161;border-radius:2px"></span> Undated', layer: layer_GihonWalls_17},]},
+            {label: 'Entrances and points in the tunnels', layer: layer_GihonFeatures_17},
+            {label: 'Walls and towers<br /><span style="display:inline-block;width:12px;height:12px;background:#c65102;border-radius:2px"></span> Canaanite <span style="display:inline-block;width:12px;height:12px;background:#1565c0;border-radius:2px"></span> First Temple<br /><span style="display:inline-block;width:12px;height:12px;background:#00897b;border-radius:2px"></span> Byzantine <span style="display:inline-block;width:12px;height:12px;background:#616161;border-radius:2px"></span> Undated or modern', layer: layer_GihonWalls_17},]},
         {label: '<b>Upper Aqueduct</b>', selectAllCheckbox: true, collapsed: true, children: [
             {label: '<img src="legend/SiphonBridge_11.png" /> Siphon, Bridge', layer: layer_SiphonBridge_11},
             {label: '<img src="legend/Knownpath_10.png" /> Known path', layer: layer_Knownpath_10},
