@@ -43,6 +43,18 @@
             } else {
                 L.GeoJSON.prototype.addData.call(this, data);
             }
+        },
+
+        // Local fix: each copy keeps the style it was added with, so mouseout
+        // restores it instead of falling back to Leaflet's default blue.
+        resetStyle: function(layer) {
+            if (!layer) { return this.eachLayer(this.resetStyle, this); }
+            var current = this.options.style;
+            layer._multiStyle = layer._multiStyle || current;
+            this.options.style = layer._multiStyle;
+            L.GeoJSON.prototype.resetStyle.call(this, layer);
+            this.options.style = current;
+            return this;
         }
     });
 
