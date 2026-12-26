@@ -97,6 +97,9 @@ deployed as a static site via GitHub Pages with a custom domain.
   `Aqueduct.gpkg`. "Hezekiah Tunnel" in
   `data/Tunnels_12.js` and `Layer 07.shp` was redrawn from the same video
   (scene at 29:57) on 2026-12-26; the older line was up to ~43 m off it.
+  Channel 2 false start, Dry tunnel exit and Section A / B were moved onto the
+  Silowan Channel line on purpose (2026-12-26): the video draws Channel 2 about
+  16 m from the spring it starts at. Do not re-trace them from the video.
   Popup photos: a `Photo` property (HTML with credit and licence) shown by the
   `Photo` row, plus the `.popup-photo` rule. Keep `loading="lazy"`: popups are
   built at page load, so without it every photo downloads at once.
