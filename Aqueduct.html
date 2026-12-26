@@ -1409,14 +1409,21 @@
         var i = 0;
         // multiStyle draws every tunnel twice (outline + fill): label only the first copy
         var labelledTunnels = [];
+        // these two run side by side and cross: label each on its own line, facing away from the other
+        var tunnelLabelAt = {
+            'Hezekiah Tunnel': {at: [31.773292, 35.235836], direction: 'left'},
+            'Silowan Channel': {at: [31.772285, 35.236618], direction: 'right'}
+        };
         layer_Tunnels_12.eachLayer(function(layer) {
             if (labelledTunnels.indexOf(layer.feature) !== -1) { return; }
             labelledTunnels.push(layer.feature);
+            var fixedLabel = tunnelLabelAt[layer.feature.properties['Name_Engli']];
+            if (fixedLabel) { layer.getCenter = function() { return L.latLng(fixedLabel.at); }; }
             var context = {
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['Name_Engli'] !== null?String('<div style="color: #323232; font-size: 10pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['Name_Engli']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_Tunnels_12'});
+            layer.bindTooltip((layer.feature.properties['Name_Engli'] !== null?String('<div style="color: #323232; font-size: 10pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['Name_Engli']) + '</div>':''), {permanent: true, direction: fixedLabel ? fixedLabel.direction : 'auto', offset: [-0, -16], className: 'css_Tunnels_12'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;

@@ -82,6 +82,8 @@ deployed as a static site via GitHub Pages with a custom domain.
   already-labelled tunnel or pool, add its `English_Name` to that list.
   `data/Tunnels_12.js` also has "Armon Hanatziv Tunnel" hand-corrected: the
   export cuts it to 20 characters ("...Tunne"), likely the field length.
+  `tunnelLabelAt` pins the Hezekiah Tunnel and Silowan Channel labels to their
+  own lines; if either line is redrawn, update its coordinates there.
 - **Gihon water system (2026-12-26, re-apply after QGIS re-export):**
   `data/GihonSystem_17.js` holds 37 features traced from the HolyLandSite
   video (`19rGkDXx2QA`), split by `Group` into four toggles, coloured by
