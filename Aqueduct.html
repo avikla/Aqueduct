@@ -35,6 +35,7 @@
         }
         .popup-photo { width: 240px; max-width: 100%; height: 160px; object-fit: cover; }
         .css_GihonSystem_17 { font: 600 12px 'Open Sans', sans-serif; color: #323232; }
+        .css_Herodium_18 { font: 700 12px 'Open Sans', sans-serif; color: #a3005a; }
         [data-tooltip] { position: relative; }
         [data-tooltip]::after {
             content: attr(data-tooltip);
@@ -103,6 +104,7 @@
         <script src="data/DigsArticles_15.js" defer></script>
         <script src="data/Places_16.js" defer></script>
         <script src="data/GihonSystem_17.js" defer></script>
+        <script src="data/Herodium_18.js" defer></script>
         <script>
         document.addEventListener('DOMContentLoaded', function() {
         var highlightLayer;
@@ -1342,6 +1344,53 @@
         });
         [layer_GihonTunnels_17, layer_GihonWater_17, layer_GihonFeatures_17].forEach(function (g) { map.addLayer(g); });
         map.on('zoomend', updateGihonLabels);
+        // Herodium water supply, traced from the map in Amit 1994 (hand-added, not a QGIS export)
+        var herodiumColors = {Aqueduct: '#e6007e', Spring: '#8d4a00', Pool: '#e6007e'};
+        function style_Herodium_18(feature) {
+            var color = herodiumColors[feature.properties['Group']];
+            if (feature.geometry.type === 'Point') {
+                return {pane: 'pane_Herodium_18', radius: 7, color: '#ffffff', weight: 2, opacity: 1, fillColor: color, fillOpacity: 1};
+            }
+            return {pane: 'pane_Herodium_18', color: color, weight: 5, opacity: 1, lineCap: 'round', lineJoin: 'round',
+                dashArray: feature.properties['fid'] === 1 ? '2 9' : null};
+        }
+        function pop_Herodium_18(feature, layer) {
+            var rows = [['Name_EN', 'Name English'], ['Name_HE', 'Name Hebrew'], ['Date', 'Date'], ['Info', 'About'], ['Source', 'Source']];
+            layer.bindPopup('<table>' + rows.map(function (r) {
+                return '<tr><td colspan="2"><strong>' + r[1] + ':</strong><br />' + feature.properties[r[0]] + '</td></tr>';
+            }).join('') + '</table>', { maxHeight: 400 });
+            layer.on({
+                mouseover: highlightFeature,
+                mouseout: function (e) {
+                    for (var i in e.target._eventParents) {
+                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
+                            e.target._eventParents[i].resetStyle(e.target);
+                        }
+                    }
+                }
+            });
+            if (feature.properties['fid'] === 6) {
+                layer.bindTooltip('Herodium', {permanent: true, direction: 'bottom', offset: [0, 6], className: 'css_Herodium_18'});
+            }
+        }
+        map.createPane('pane_Herodium_18');
+        map.getPane('pane_Herodium_18').style.zIndex = 405;
+        function herodiumLayer(groups) {
+            return new L.geoJson(json_Herodium_18, {
+                pane: 'pane_Herodium_18',
+                filter: function (feature) { return groups.indexOf(feature.properties['Group']) !== -1; },
+                onEachFeature: pop_Herodium_18,
+                style: style_Herodium_18,
+                pointToLayer: function (feature, latlng) { return L.circleMarker(latlng, style_Herodium_18(feature)); }
+            });
+        }
+        var layer_HerodiumAqueduct_18 = herodiumLayer(['Aqueduct']);
+        var layer_HerodiumSpring_18 = herodiumLayer(['Spring']);
+        var layer_HerodiumPools_18 = herodiumLayer(['Pool']);
+        [layer_HerodiumSpring_18, layer_HerodiumAqueduct_18, layer_HerodiumPools_18].forEach(function (g) { map.addLayer(g); });
+        function herodiumSwatch(color, dashed) {
+            return '<span style="display:inline-block;width:16px;vertical-align:middle;border-top:4px ' + (dashed ? 'dotted ' : 'solid ') + color + '"></span> ';
+        }
         var overlaysTree = [
             {label: '<img src="legend/Places_16.png" /> Places', layer: layer_Places_16},
             {label: '<img src="legend/DigsArticles_15.png" /> Digs-Articles', layer: layer_DigsArticles_15},
@@ -1353,6 +1402,10 @@
             {label: 'Spring, shaft and pools', layer: layer_GihonWater_17},
             {label: 'Entrances and points in the tunnels', layer: layer_GihonFeatures_17},
             {label: 'Walls and towers<br /><span style="display:inline-block;width:12px;height:12px;background:#c65102;border-radius:2px"></span> Canaanite <span style="display:inline-block;width:12px;height:12px;background:#1565c0;border-radius:2px"></span> First Temple<br /><span style="display:inline-block;width:12px;height:12px;background:#00897b;border-radius:2px"></span> Byzantine <span style="display:inline-block;width:12px;height:12px;background:#616161;border-radius:2px"></span> Undated or modern', layer: layer_GihonWalls_17},]},
+        {label: '<b>Herodium water supply</b>', selectAllCheckbox: true, collapsed: true, children: [
+            {label: herodiumSwatch('#e6007e') + 'Aqueduct to Herodium<br />' + herodiumSwatch('#e6007e', true) + 'reconstructed part', layer: layer_HerodiumAqueduct_18},
+            {label: herodiumSwatch('#8d4a00') + 'Artas spring channel', layer: layer_HerodiumSpring_18},
+            {label: 'Pool and cisterns', layer: layer_HerodiumPools_18},]},
         {label: '<b>Upper Aqueduct</b>', selectAllCheckbox: true, collapsed: true, children: [
             {label: '<img src="legend/SiphonBridge_11.png" /> Siphon, Bridge', layer: layer_SiphonBridge_11},
             {label: '<img src="legend/Knownpath_10.png" /> Known path', layer: layer_Knownpath_10},
