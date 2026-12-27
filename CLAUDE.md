@@ -112,6 +112,13 @@ deployed as a static site via GitHub Pages with a custom domain.
 - **Hover fix (2026-12-26, re-apply after QGIS re-export):**
   `js/multi-style-layer.js` has a hand-added `resetStyle` override. Without it,
   layers drawn twice (e.g. tunnels) stay default blue after a mouse hover.
+- **Mobile overlap patch (2026-12-27, re-apply after QGIS re-export):** the
+  `@media (max-width: 600px), (max-height: 450px)` block in `Aqueduct.html`'s
+  `<style>` caps popup height and hides the map controls while a popup is open
+  (`:has(.leaflet-popup)`, no JS). Sizes there are the iframe's, not the
+  phone's. Keep the attribution excluded from the hiding. Also re-apply
+  `window.abstract = abstract;` after `abstract.addTo(map)`: without it the
+  "i" button is dead (same cause as `window.map` below).
 - **Performance patch (2026-09-09, re-apply after QGIS re-export):** all
   `<script src>` tags in `Aqueduct.html` (vendor + `data/*.js`) carry
   `defer`; the big inline map-init `<script>` is wrapped in

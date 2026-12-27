@@ -257,6 +257,25 @@
           .hero .hero-byline { font-size: 1.2em; }
           .hero .hero-tagline { font-size: 1em; }
         }
+        /* phones: the language button scrolls away with the header instead of covering the text */
+        @media (max-width: 600px), (max-height: 450px) {
+          #lang-toggle { position: absolute !important; }
+          .hero { padding-top: 60px; }
+          .map-container { height: 80svh; scroll-margin-top: 60px; }
+          .map-links { display: flex !important; }
+        }
+        /* portrait phones: map uses the full width; the 20% of screen left over is where people swipe past it */
+        @media (max-width: 600px) {
+          .map-container { margin-left: 0; margin-right: 0; border-width: 2px 0; }
+        }
+        .map-links { display: none; gap: 8px; margin-bottom: 8px; }
+        .map-links a {
+          flex: 1; display: flex; align-items: center; justify-content: center;
+          min-height: 44px; padding: 0 8px; box-sizing: border-box; border-radius: 6px;
+          border: 1px solid #008080; color: #008080; background: #fff;
+          font-weight: bold; font-size: 14px; text-align: center; text-decoration: none;
+        }
+        .map-links a:first-child { background: #008080; color: #fff; }
         </style>
 
         
@@ -325,6 +344,10 @@
 			<span style="display: inline-flex; align-items: center; gap: 6px;"><span style="display:inline-block;width:14px;height:14px;background:#00897b;border-radius:2px;"></span><span data-en="Gihon: Byzantine period" data-he="גיחון: התקופה הביזנטית">Gihon: Byzantine period</span></span>
 		</div>
 
+        <div class="content-container map-links">
+            <a href="Aqueduct.html"><span data-en="Full screen map" data-he="מפה במסך מלא">Full screen map</span></a>
+            <a href="#bibliography"><span data-en="Skip to Bibliography" data-he="דילוג לביבליוגרפיה">Skip to Bibliography</span></a>
+        </div>
         <div class="map-container" id="mapview" style="position: relative;">
             <div id="map-loading" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #f2f2f2; font-family: Arial, sans-serif; color: #666; font-size: 1.1em;">
                 <span data-en="Loading map…" data-he="טוען מפה…">Loading map…</span>
@@ -348,7 +371,7 @@
         <p><span data-en="Tunnels are indicated in yellow, along with their known construction shafts (red circles)." data-he="מנהרות מסומנות בצהוב, יחד עם פירי הבנייה הידועים שלהן (עיגולים אדומים).">Tunnels are indicated in yellow, along with their known construction shafts (red circles). </span></p>
         <p><span data-en="Archaeological discoveries are noted with green diamonds and are clickable. Many other points on the map are clickable, providing additional information and links to relevant articles." data-he="ממצאים ארכיאולוגיים מסומנים ביהלומים ירוקים וניתנים ללחיצה. נקודות רבות נוספות במפה ניתנות ללחיצה, ומספקות מידע נוסף וקישורים למאמרים רלוונטיים.">Archaeological discoveries are noted with green diamonds and are clickable. Many other points on the map are clickable, providing additional information and links to relevant articles.</span></p>
 
-		<h2 style="text-align: center;"><span data-en="Bibliography" data-he="ביבליוגרפיה" style="font-size:11pt;font-family:'Trebuchet MS',Arial,sans-serif;">Bibliography</span></h2>
+		<h2 id="bibliography" style="text-align: center;"><span data-en="Bibliography" data-he="ביבליוגרפיה" style="font-size:11pt;font-family:'Trebuchet MS',Arial,sans-serif;">Bibliography</span></h2>
 		<details>
 		<summary style="cursor: pointer; text-align: center; margin-bottom: 10px;"><span data-en="Show / hide the full source list (33 references)" data-he="הצג / הסתר את רשימת המקורות המלאה (33 מקורות)">Show / hide the full source list (33 references)</span></summary>
 		<ol>

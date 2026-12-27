@@ -55,6 +55,18 @@
         [data-tooltip].tooltip-right::after { left: calc(100% + 8px); transform: translateY(-50%); }
         [data-tooltip].tooltip-left::after { right: calc(100% + 8px); transform: translateY(-50%); }
         [data-tooltip]:hover::after, [data-tooltip]:focus::after { opacity: 1; }
+        /* small map (phones): one thing at a time, so nothing covers anything else */
+        @media (max-width: 600px), (max-height: 450px) {
+            .info h2 { font-size: 15px; margin: 0; }
+            .leaflet-control-measure { max-width: calc(100vw - 80px); box-sizing: border-box; }
+            .leaflet-popup-content { max-height: 45vh; overflow-y: auto; }
+            .leaflet-popup-content td img { max-height: 35vh; }
+            /* attribution stays visible: Esri requires it */
+            #map:has(.leaflet-popup) .leaflet-control-container .leaflet-control:not(.leaflet-control-attribution),
+            #map:has(.abstractUncollapsed) .leaflet-control-container .leaflet-control:not(.leaflet-control-attribution, #abstract),
+            #map:has(.leaflet-control-layers-expanded) #abstract { visibility: hidden; }
+            .abstractUncollapsed { max-width: calc(100vw - 40px); max-height: calc(100vh - 60px); overflow-y: auto; box-sizing: border-box; }
+        }
         </style>
         <title>Jerusalem Water System</title>
     </head>
@@ -174,6 +186,7 @@
                 this._div.innerHTML = 'Prepared by Avi Klayman - avi@meteor.co.il<br /><br />This work summarizes numerous research findings and documents regarding the precise routes of the Roman-era aqueducts leading into Jerusalem. Each tunnel is mapped with exact geographical coordinates. <br /><br />Any feedback or suggestions are welcome.<br /><br />Distributed under CC BY-NC-ND: This license enables reusers to copy and distribute the material in any medium or format in unadapted form only, for noncommercial purposes only, and only so long as attribution is given to the creator. CC BY-NC-ND includes the following elements:<br />* BY: credit must be given to the creator.<br />* NC: Only noncommercial uses of the work are permitted.<br />* ND: No derivatives or adaptations of the work are permitted';
         };
         abstract.addTo(map);
+        window.abstract = abstract; // the inline onmouseenter/onmouseleave handlers need a global
         var zoomControl = L.control.zoom({
             position: 'topleft'
         }).addTo(map);
