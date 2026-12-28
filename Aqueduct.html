@@ -1345,11 +1345,11 @@
         [layer_GihonTunnels_17, layer_GihonWater_17, layer_GihonFeatures_17].forEach(function (g) { map.addLayer(g); });
         map.on('zoomend', updateGihonLabels);
         // Herodium water supply, traced from the map in Amit 1994 (hand-added, not a QGIS export)
-        var herodiumColors = {Aqueduct: '#e6007e', Spring: '#8d4a00', Pool: '#e6007e'};
+        var herodiumColors = {Aqueduct: '#e6007e', Spring: '#8d4a00', Pool: '#e6007e', Survey: '#222222'};
         function style_Herodium_18(feature) {
             var color = herodiumColors[feature.properties['Group']];
             if (feature.geometry.type === 'Point') {
-                return {pane: 'pane_Herodium_18', radius: 7, color: '#ffffff', weight: 2, opacity: 1, fillColor: color, fillOpacity: 1};
+                return {pane: 'pane_Herodium_18', radius: feature.properties['Group'] === 'Survey' ? 5 : 7, color: '#ffffff', weight: 2, opacity: 1, fillColor: color, fillOpacity: 1};
             }
             return {pane: 'pane_Herodium_18', color: color, weight: 5, opacity: 1, lineCap: 'round', lineJoin: 'round',
                 dashArray: feature.properties['fid'] === 1 ? '2 9' : null};
@@ -1387,7 +1387,8 @@
         var layer_HerodiumAqueduct_18 = herodiumLayer(['Aqueduct']);
         var layer_HerodiumSpring_18 = herodiumLayer(['Spring']);
         var layer_HerodiumPools_18 = herodiumLayer(['Pool']);
-        [layer_HerodiumSpring_18, layer_HerodiumAqueduct_18, layer_HerodiumPools_18].forEach(function (g) { map.addLayer(g); });
+        var layer_HerodiumSurvey_18 = herodiumLayer(['Survey']);
+        [layer_HerodiumSpring_18, layer_HerodiumAqueduct_18, layer_HerodiumPools_18, layer_HerodiumSurvey_18].forEach(function (g) { map.addLayer(g); });
         function herodiumSwatch(color, dashed) {
             return '<span style="display:inline-block;width:16px;vertical-align:middle;border-top:4px ' + (dashed ? 'dotted ' : 'solid ') + color + '"></span> ';
         }
@@ -1404,8 +1405,9 @@
             {label: 'Walls and towers<br /><span style="display:inline-block;width:12px;height:12px;background:#c65102;border-radius:2px"></span> Canaanite <span style="display:inline-block;width:12px;height:12px;background:#1565c0;border-radius:2px"></span> First Temple<br /><span style="display:inline-block;width:12px;height:12px;background:#00897b;border-radius:2px"></span> Byzantine <span style="display:inline-block;width:12px;height:12px;background:#616161;border-radius:2px"></span> Undated or modern', layer: layer_GihonWalls_17},]},
         {label: '<b>Herodium water supply</b>', selectAllCheckbox: true, collapsed: true, children: [
             {label: herodiumSwatch('#e6007e') + 'Aqueduct to Herodium<br />' + herodiumSwatch('#e6007e', true) + 'reconstructed part', layer: layer_HerodiumAqueduct_18},
-            {label: herodiumSwatch('#8d4a00') + 'Artas spring channel', layer: layer_HerodiumSpring_18},
-            {label: 'Pool and cisterns', layer: layer_HerodiumPools_18},]},
+            {label: herodiumSwatch('#8d4a00') + 'Artas spring channel and bathhouse', layer: layer_HerodiumSpring_18},
+            {label: 'Pool and cisterns', layer: layer_HerodiumPools_18},
+            {label: '<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#222222"></span> Surveyed remains (Amit 1994)', layer: layer_HerodiumSurvey_18},]},
         {label: '<b>Upper Aqueduct</b>', selectAllCheckbox: true, collapsed: true, children: [
             {label: '<img src="legend/SiphonBridge_11.png" /> Siphon, Bridge', layer: layer_SiphonBridge_11},
             {label: '<img src="legend/Knownpath_10.png" /> Known path', layer: layer_Knownpath_10},
