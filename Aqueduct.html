@@ -812,6 +812,12 @@
                     <tr>\
                         <td class="visible-with-data" id="Link"colspan="2"><strong>Link:</strong><br />' + (feature.properties['Link'] !== null ? autolinker.link(feature.properties['Link'].toLocaleString()) : '') + '</td>\
                     </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Info" colspan="2"><strong>About:</strong><br />' + (feature.properties['Info'] || '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Source" colspan="2"><strong>Source:</strong><br />' + (feature.properties['Source'] || '') + '</td>\
+                    </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
 			layer.on('popupopen', function(e) {

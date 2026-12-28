@@ -349,7 +349,7 @@ function buildNames() {
     for (const x of pools) addName([0, 1].map(i => x.ring.reduce((sum, p) => sum + p[i], 0) / x.ring.length), x.p['English Na'], x.p['Hebrew Nam'], 0);
     for (const l of route.legs) if (l.tunnel) addName(route.at((l.start + l.end) / 2), l.tunnel.Name_Engli, l.tunnel['Name HE'], 0);
     // The map has no Hebrew names for siphons and bridges; these are our translation.
-    const he = { 'Siphon Start': 'תחילת הסיפון', 'Siphon End': 'סוף הסיפון', 'Bridge Start': 'תחילת הגשר', 'Bridge End': 'סוף הגשר' };
+    const he = { 'Siphon Start': 'תחילת הסיפון', 'Siphon End': 'סוף הסיפון', 'Bridge Start': 'תחילת הגשר', 'Bridge End': 'סוף הגשר', 'Older bridge (15 piers)': 'גשר קדום (15 אומנות)', 'Hinnom Valley bridge': 'גשר גיא בן הינום' };
     for (const f of json_SiphonBridge_11.features) addName(f.geometry.coordinates, f.properties.Name_EN, he[f.properties.Name_EN], 1);
     for (const f of json_DigsArticles_15.features) {
         const p = f.properties, en = p.English_Name.trim();
