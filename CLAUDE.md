@@ -120,6 +120,10 @@ deployed as a static site via GitHub Pages with a custom domain.
   the `.css_Herodium_18` rule. The pools-to-Artas line (fid 1) is dotted on
   purpose: it is Amit's reconstruction. The Artas spring channel (fid 3) did
   not supply Herodium's pool; keep it a separate colour.
+  Features with `Group: Survey` (fid 100 + point number) are the appendix points of
+  Amit 1994: placed from its old Israel grid references (EPSG:28191), or, where it
+  gives none, read off its map and snapped to the line. fid 7 (Artas bathhouse) is
+  an approximate position.
 - **Hover fix (2026-12-26, re-apply after QGIS re-export):**
   `js/multi-style-layer.js` has a hand-added `resetStyle` override. Without it,
   layers drawn twice (e.g. tunnels) stay default blue after a mouse hover.
