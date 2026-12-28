@@ -1352,7 +1352,7 @@
                 return {pane: 'pane_Herodium_18', radius: feature.properties['Group'] === 'Survey' ? 5 : 7, color: '#ffffff', weight: 2, opacity: 1, fillColor: color, fillOpacity: 1};
             }
             return {pane: 'pane_Herodium_18', color: color, weight: 5, opacity: 1, lineCap: 'round', lineJoin: 'round',
-                dashArray: feature.properties['fid'] === 1 ? '2 9' : null};
+                dashArray: [1, 9].indexOf(feature.properties['fid']) !== -1 ? '2 9' : null};
         }
         function pop_Herodium_18(feature, layer) {
             var rows = [['Name_EN', 'Name English'], ['Name_HE', 'Name Hebrew'], ['Date', 'Date'], ['Info', 'About'], ['Source', 'Source']];
@@ -1409,7 +1409,7 @@
             {label: herodiumSwatch('#e6007e') + 'Aqueduct to Herodium<br />' + herodiumSwatch('#e6007e', true) + 'reconstructed part', layer: layer_HerodiumAqueduct_18},
             {label: herodiumSwatch('#8d4a00') + 'Artas spring channel and bathhouse', layer: layer_HerodiumSpring_18},
             {label: 'Pool and cisterns', layer: layer_HerodiumPools_18},
-            {label: '<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#222222"></span> Surveyed remains (Amit 1994)', layer: layer_HerodiumSurvey_18},]},
+            {label: '<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#222222"></span> Surveyed remains (Amit, Mazar)', layer: layer_HerodiumSurvey_18},]},
         {label: '<b>Upper Aqueduct</b>', selectAllCheckbox: true, collapsed: true, children: [
             {label: '<img src="legend/SiphonBridge_11.png" /> Siphon, Bridge', layer: layer_SiphonBridge_11},
             {label: '<img src="legend/Knownpath_10.png" /> Known path', layer: layer_Knownpath_10},

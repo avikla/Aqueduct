@@ -125,7 +125,12 @@ deployed as a static site via GitHub Pages with a custom domain.
   the 100 m square of every old Israel grid reference he gives (EPSG:28191; the
   reference is the square's south-west corner), and each point sits on the line inside
   its square. Points with no reference are read off his map and snapped. fid 7 (Artas bathhouse) is
-  an approximate position.
+  an approximate position. The Herodium line (fid 2) was refitted on 2026-12-28 to
+  Mazar 1989, pp. 192-193: grid references 1680 1218, 1706 1215 and 1726 1198 (fid
+  160, 171, 172), 690 m at Artas and about 670 m at the last remains. The dip at the 1706
+  1215 crossing is where he assumes a bridge. fid 9 (last remains to the pool) is
+  dotted because nothing was found there. Points 160-167 are his 60-67, read off
+  Amit's map; the printed reference for 62 (1697 1221) is a misprint, do not use it.
 - **Hover fix (2026-12-26, re-apply after QGIS re-export):**
   `js/multi-style-layer.js` has a hand-added `resetStyle` override. Without it,
   layers drawn twice (e.g. tunnels) stay default blue after a mouse hover.
