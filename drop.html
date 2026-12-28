@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="css/leaflet.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Journey of a water drop to Jerusalem | מסע של טיפת מים לירושלים</title>
+<meta name="description" content="3D animation: a water drop travels from Ein Kuzeiva through Solomon's Pools to the Temple Mount.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font:15px/1.45 Arial,sans-serif;background:#bcd3e8;color:#14232e}
+canvas{display:block;touch-action:none}
+.box{position:fixed;background:rgba(255,255,255,.93);border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+#card{top:10px;inset-inline-start:10px;width:min(320px,calc(100% - 20px));padding:10px 14px;box-sizing:border-box;max-height:40vh;overflow:auto}
+#card h1{font-size:17px;margin:0 0 4px}
+#card p{margin:0}
+#bar{bottom:22px;left:10px;right:10px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center}
+#seek{flex:1 1 100%;margin:0;direction:ltr}
+button,select{font:inherit;padding:5px 10px;border:1px solid #7a8a96;border-radius:6px;background:#fff;color:inherit;cursor:pointer;min-height:34px}
+#play{min-width:84px;background:#0b6fb8;border-color:#0b6fb8;color:#fff}
+#readout{font-variant-numeric:tabular-nums}
+#note{flex:1 1 100%;text-align:center;font-size:12px;color:#4a5a66}
+#credit{position:fixed;bottom:0;left:0;right:0;font-size:10px;background:rgba(255,255,255,.75);padding:1px 6px;direction:ltr}
+@media (max-width:600px){#bar{bottom:34px}}
+a{color:#0b5f9e}
+#mini{position:fixed;right:10px;width:250px;height:200px;z-index:2;border:2px solid #fff;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.35);direction:ltr}
+#mini .leaflet-control-attribution{font-size:9px}
+@media (max-width:600px),(max-height:500px){#mini{width:140px;height:110px}}
+#names{position:fixed;inset:0;pointer-events:none;overflow:hidden;direction:ltr}
+#names span{position:absolute;left:0;top:0;white-space:nowrap;font-size:12px;font-weight:bold;color:#fff;background:rgba(15,35,50,.75);padding:1px 6px;border-radius:4px}
+#names span.dig{font-weight:normal;background:rgba(90,55,25,.75)}
+</style>
+</head>
+<body>
+<div id="mini" aria-label="2D map"></div>
+<div id="names" aria-hidden="true"></div>
+<div id="card" class="box" aria-live="polite"><h1></h1><p></p></div>
+<div id="bar" class="box">
+    <input id="seek" type="range" min="0" max="1000" value="0">
+    <button id="play"></button>
+    <select id="speed"><option value="0.5">×0.5</option><option value="1" selected>×1</option><option value="2">×2</option><option value="4">×4</option></select>
+    <select id="jump"></select>
+    <button id="lang"></button>
+    <a id="back" href="index.html"></a>
+    <span id="readout"></span>
+    <div id="note"></div>
+</div>
+<div id="credit">Imagery © Esri and contributors · Terrain: <a href="https://registry.opendata.aws/terrain-tiles/">AWS Terrain Tiles</a> (Mapzen; SRTM courtesy of USGS) · Route: © Avi Klayman, CC BY-NC-ND</div>
+
+<script src="data/KuzeivatoArrub_2.js"></script>
+<script src="data/ArrubtoSolomon_4.js"></script>
+<script src="data/South_6.js"></script>
+<script src="data/Central_7.js"></script>
+<script src="data/North_8.js"></script>
+<script src="data/Tunnels_12.js"></script>
+<script src="data/Shafts_13.js"></script>
+<script src="data/Pools_14.js"></script>
+<script src="data/Places_16.js"></script>
+<script src="data/Elevation_Points_14.js"></script>
+<script src="data/DigsArticles_15.js"></script>
+<script src="data/SiphonBridge_11.js"></script>
+<script src="js/leaflet.js"></script>
+<script src="js/drop-route.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const EX = 3;          // vertical exaggeration
+const BASE = 750;      // height in metres drawn at y = 0
+const SPEED = 250;     // route metres per second at x1
+const K = 111320, COS = Math.cos(31.69 * Math.PI / 180), LON0 = 35.19, LAT0 = 31.69;
+const small = Math.min(innerWidth, innerHeight) < 600;
+const route = buildDropRoute(window);
+
+// ---------- text (Hebrew wording here is our own translation) ----------
+const T = {
+    en: { play: '▶ Play', pause: '❚❚ Pause', jump: 'Jump to…', lang: 'עברית', back: 'Back to the map',
+        note: 'Heights are stretched ×3. Water heights between measured points, and the inside of tunnels, are approximate. Click the path to move the drop there; click the drop to stop or start.',
+        loading: 'Loading terrain…', fail: 'The terrain could not be loaded. Check the connection and reload.',
+        passed: 'Passed', km: 'km', asl: 'm above sea level', len: 'Length', depth: 'Depth below ground', shafts: 'Shafts on the map',
+        cap: 'Capacity', size: 'Length × width × depth' },
+    he: { play: '▶ נגן', pause: '❚❚ עצור', jump: 'קפוץ אל…', lang: 'English', back: 'חזרה למפה',
+        note: 'הגבהים מוגדלים פי 3. גובה המים בין נקודות מדודות ופנים המנהרות הם משוערים. לחצו על המסלול כדי להזיז אליו את הטיפה, ולחצו על הטיפה כדי לעצור או להמשיך.',
+        loading: 'טוען את פני השטח…', fail: 'פני השטח לא נטענו. בדקו את החיבור ורעננו את הדף.',
+        passed: 'עברנו את', km: 'ק"מ', asl: 'מ\' מעל פני הים', len: 'אורך', depth: 'עומק מתחת לקרקע', shafts: 'פירים במפה',
+        cap: 'קיבולת', size: 'אורך × רוחב × עומק' }
+};
+let lang = 'en';
+const t = k => T[lang][k];
+const $ = id => document.getElementById(id);
+
+const pools = json_Pools_14.features.map(f => ({ p: f.properties, ring: f.geometry.coordinates[0][0] }));
+const pool = name => pools.find(x => x.p['English Na'] === name);
+const tunnelInfo = leg => () => {
+    const p = leg.tunnel, n = json_Shafts_13.features.filter(f => p.Name_Engli.startsWith(f.properties.TunnelName)).length;
+    const rows = [`${t('len')}: ${p.Length_m} ${lang === 'en' ? 'm' : "מ'"}`];
+    if (p.Depth) rows.push(`${t('depth')}: ${p.Depth} ${lang === 'en' ? 'm' : "מ'"}`);
+    if (n) rows.push(`${t('shafts')}: ${n}`);
+    return [lang === 'en' ? p.Name_Engli : p['Name HE'], rows.join('\n')];
+};
+const poolInfo = x => () => {
+    const p = x.p, m = lang === 'en' ? 'm' : "מ'", m3 = lang === 'en' ? 'm³' : 'מ"ק';
+    return [lang === 'en' ? p['English Na'] : p['Hebrew Nam'],
+        `${t('size')}: ${p.Length} × ${p.Width} × ${p.Depth} ${m}\n${t('cap')}: ${(+p.CapacityCM).toLocaleString('en')} ${m3}`];
+};
+const say = (en, he) => () => lang === 'en' ? en : he;
+
+// Stops along the route, in order: [distance, text function]
+const stops = [
+    [0, say(['Ein Kuzeiva', 'The drop starts at the southernmost spring on this route, about 849 m above sea level.'],
+        ['עין קוזייבה', 'הטיפה יוצאת מהמעיין הדרומי ביותר במסלול, כ־849 מ\' מעל פני הים.'])],
+    [route.nearest(pool('El-Arrub pool').ring[0]).s, say(['Arrub pool', 'A collecting pool of about 22,000 m³. From here the Arrub Aqueduct winds north.'],
+        ['בריכת אל-ערוב', 'בריכת איגום של כ־22,000 מ"ק. מכאן מתפתלת אמת הערוב צפונה.'])],
+    ...route.legs.filter(l => l.tunnel).map(l => [l.start, tunnelInfo(l), l.end]),
+    [route.legs[8].end, say(["Solomon's Pools", 'Three large reservoirs holding about 288,000 m³ together. The drop moves on to the Lower Aqueduct.'],
+        ['בריכות שלמה', 'שלוש בריכות גדולות שקיבולתן יחד כ־288,000 מ"ק. הטיפה ממשיכה אל האמה התחתונה.'])],
+    [route.total, say(['Temple Mount', `The end of the journey: about ${(route.total / 1000).toFixed(0)} km, arriving at about 732 m above sea level.`],
+        ['הר הבית', `סוף המסע: כ־${(route.total / 1000).toFixed(0)} ק"מ, בהגעה לגובה של כ־732 מ\' מעל פני הים.`])]
+].sort((a, b) => a[0] - b[0]);
+
+// ---------- scene ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xbcd3e8);
+scene.fog = new THREE.Fog(0xbcd3e8, 9000, 30000);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8d8270, 2.4));
+const camera = new THREE.PerspectiveCamera(50, 1, 5, 60000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.minDistance = 120;
+controls.maxDistance = 14000;
+controls.maxPolarAngle = Math.PI * 0.49;
+function resize() {
+    renderer.setSize(innerWidth, innerHeight);
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+resize();
+
+const xz = ([lon, lat]) => [(lon - LON0) * K * COS, -(lat - LAT0) * K];
+
+// ---------- terrain ----------
+const Z = 13;
+const tx = lon => (lon + 180) / 360 * 2 ** Z;
+const ty = lat => (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * 2 ** Z;
+const tileLon = x => x / 2 ** Z * 360 - 180;
+const tileLat = y => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / 2 ** Z))) * 180 / Math.PI;
+const dem = new Map();
+
+const image = src => new Promise((ok, no) => {
+    const i = new Image();
+    i.crossOrigin = 'anonymous';
+    i.onload = () => ok(i);
+    i.onerror = no;
+    i.src = src;
+});
+
+async function loadDem(x, y) {
+    const img = await image(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${Z}/${x}/${y}.png`);
+    const c = document.createElement('canvas');
+    c.width = c.height = 256;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(img, 0, 0);
+    const d = g.getImageData(0, 0, 256, 256).data, h = new Float32Array(65536);
+    for (let i = 0; i < 65536; i++) h[i] = d[4 * i] * 256 + d[4 * i + 1] + d[4 * i + 2] / 256 - 32768;
+    dem.set(x + '/' + y, h);
+}
+
+// Height in metres at fractional tile coordinates, blended across tile edges.
+function demAt(fx, fy) {
+    const px = fx * 256 - 0.5, py = fy * 256 - 0.5, x0 = Math.floor(px), y0 = Math.floor(py);
+    const get = (x, y) => {
+        const h = dem.get(Math.floor(x / 256) + '/' + Math.floor(y / 256));
+        return h ? h[(y & 255) * 256 + (x & 255)] : null;
+    };
+    const own = get(Math.min(x0 + 1, Math.floor(fx) * 256 + 255), Math.min(y0 + 1, Math.floor(fy) * 256 + 255)) ?? BASE;
+    const a = get(x0, y0) ?? own, b = get(x0 + 1, y0) ?? own, c = get(x0, y0 + 1) ?? own, d = get(x0 + 1, y0 + 1) ?? own;
+    const u = px - x0, v = py - y0;
+    return (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v;
+}
+const ground = p => (demAt(tx(p[0]), ty(p[1])) - BASE) * EX;
+
+const terrain = new THREE.Group();
+scene.add(terrain);
+
+// A square of terrain with its imagery. x, y and size are in zoom-13 tile units.
+// Resolves once every imagery tile has arrived (or failed).
+function makeGround(x, y, size, segments, zoomLevel) {
+    const geo = new THREE.PlaneGeometry(1, 1, segments, segments), pos = geo.attributes.position, uv = geo.attributes.uv;
+    const maxX = Math.floor(x) + 0.99999, maxY = Math.floor(y) + 0.99999;
+    for (let i = 0; i < pos.count; i++) {
+        const fx = x + uv.getX(i) * size, fy = y + (1 - uv.getY(i)) * size;
+        const [px, pz] = xz([tileLon(fx), tileLat(fy)]);
+        pos.setXYZ(i, px, (demAt(Math.min(fx, maxX), Math.min(fy, maxY)) - BASE) * EX, pz);
+    }
+    geo.computeVertexNormals();
+    const perTile = 2 ** (zoomLevel - Z), n = size * perTile, canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 256 * n;
+    const g = canvas.getContext('2d');
+    g.fillStyle = '#a79a80';
+    g.fillRect(0, 0, canvas.width, canvas.height);
+    const map = new THREE.CanvasTexture(canvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map, side: THREE.DoubleSide }));
+    const loads = [];
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+        loads.push(image(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${zoomLevel}/${y * perTile + j}/${x * perTile + i}`)
+            .then(img => { g.drawImage(img, i * 256, j * 256); map.needsUpdate = true; })
+            .catch(() => {}));
+    }
+    return { mesh, done: Promise.all(loads) };
+}
+const addTile = (x, y, detail) => terrain.add(makeGround(x, y, 1, 96, Z + detail).mesh);
+
+// Sharp imagery follows the drop: quarter-size squares (zoom 15) laid on the base terrain
+// with the same triangles, finest next to the drop. Phones get one level less.
+const patches = new Map();
+let patchCell = '';
+function sharpen(p) {
+    const cx = Math.floor(tx(p[0]) * 4), cy = Math.floor(ty(p[1]) * 4), cell = cx + '/' + cy;
+    if (cell === patchCell) return;
+    patchCell = cell;
+    const want = new Map(), reach = small ? 1 : 2;
+    for (let i = -reach; i <= reach; i++) for (let j = -reach; j <= reach; j++) {
+        const x = cx + i, y = cy + j, near = Math.max(Math.abs(i), Math.abs(j)) <= 1;
+        if (dem.has(Math.floor(x / 4) + '/' + Math.floor(y / 4))) want.set(x + '/' + y, small || !near ? 16 : 17);
+    }
+    // Drop squares that fell out of range.
+    for (const [key, patch] of patches) if (!want.has(key)) { discard(patch); patches.delete(key); }
+    for (const [key, level] of want) {
+        if (patches.get(key)?.level === level) continue;
+        const [x, y] = key.split('/').map(Number), made = makeGround(x / 4, y / 4, 1 / 4, 24, level);
+        made.mesh.material.polygonOffset = true;
+        made.mesh.material.polygonOffsetFactor = made.mesh.material.polygonOffsetUnits = -2;
+        const patch = { level, mesh: made.mesh, old: patches.get(key) };
+        patches.set(key, patch);
+        // Show it only when complete; keep the coarser one until then.
+        made.done.then(() => {
+            if (patches.get(key) !== patch) return;
+            terrain.add(patch.mesh);
+            if (patch.old) { discard(patch.old); patch.old = null; }
+        });
+    }
+}
+function discard(patch) {
+    if (patch.old) discard(patch.old);
+    terrain.remove(patch.mesh);
+    patch.mesh.geometry.dispose();
+    patch.mesh.material.map.dispose();
+    patch.mesh.material.dispose();
+}
+
+// ---------- route geometry ----------
+const depthOf = p => parseFloat(p.Depth) || 5;   // unrecorded depths drawn as 5 m
+function yAt(s) {
+    const top = ground(route.at(s)) + 6;
+    const leg = route.legs.find(l => l.tunnel && s > l.start && s < l.end);
+    if (!leg) return top;
+    const under = Math.min((route.height(s) - BASE) * EX, top - 6 - depthOf(leg.tunnel) * EX);
+    const ramp = Math.min(40, (leg.end - leg.start) / 4);
+    const k = Math.min(1, (s - leg.start) / ramp, (leg.end - s) / ramp);
+    return top + (under - top) * k;
+}
+function pointAt(s, out = new THREE.Vector3()) {
+    const [x, z] = xz(route.at(s));
+    return out.set(x, yAt(s), z);
+}
+class Piece extends THREE.Curve {
+    constructor(a, b) { super(); this.a = a; this.b = b; this.arcLengthDivisions = 20; }
+    getPoint(u, out) { return pointAt(this.a + (this.b - this.a) * u, out); }
+    getPointAt(u, out) { return this.getPoint(u, out); }
+}
+
+const pickable = [];
+function buildRoute() {
+    for (const leg of route.legs) {
+        const len = leg.end - leg.start;
+        if (!len) continue;
+        const mesh = new THREE.Mesh(
+            new THREE.TubeGeometry(new Piece(leg.start, leg.end), Math.ceil(len / (leg.tunnel ? 5 : 15)), leg.tunnel ? 11 : 7, 8),
+            new THREE.MeshBasicMaterial({ color: leg.tunnel ? 0xffa21f : 0x25b4ff }));
+        if (leg.tunnel) { mesh.userData.info = tunnelInfo(leg); pickable.push(mesh); }
+        scene.add(mesh);
+    }
+    // Mapped shafts on the route's tunnels, from the channel up to the ground.
+    const shaftMat = new THREE.MeshBasicMaterial({ color: 0xffe2a8 });
+    for (const f of json_Shafts_13.features) {
+        const n = route.nearest(f.geometry.coordinates);
+        if (n.off > 40) continue;
+        const [x, z] = xz(f.geometry.coordinates), top = ground(f.geometry.coordinates) + 8, bottom = yAt(n.s);
+        if (top - bottom < 4) continue;
+        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, top - bottom, 8), shaftMat);
+        shaft.position.set(x, (top + bottom) / 2, z);
+        scene.add(shaft);
+    }
+    for (const x of pools) {
+        if (route.nearest(x.ring[0]).off > 600) continue;
+        const shape = new THREE.Shape(x.ring.map(p => { const [px, pz] = xz(p); return new THREE.Vector2(px, -pz); }));
+        const mesh = new THREE.Mesh(new THREE.ShapeGeometry(shape),
+            new THREE.MeshBasicMaterial({ color: 0x0d63c9, side: THREE.DoubleSide }));
+        mesh.rotation.x = -Math.PI / 2;
+        mesh.position.y = Math.max(...x.ring.map(ground)) + 4;
+        mesh.userData.info = poolInfo(x);
+        pickable.push(mesh);
+        scene.add(mesh);
+    }
+}
+
+const drop = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, depthTest: false, transparent: true, opacity: 0.95 }));
+const halo = new THREE.Mesh(new THREE.SphereGeometry(1.7, 24, 16),
+    new THREE.MeshBasicMaterial({ color: 0x25b4ff, depthTest: false, transparent: true, opacity: 0.4 }));
+drop.add(halo);
+drop.renderOrder = 2;
+halo.renderOrder = 1;
+scene.add(drop);
+
+// ---------- place names from the map, within 350 m of the route ----------
+const names = [];
+function addName(coords, en, he, kind) {
+    const n = route.nearest(coords);
+    if (n.off > 350 || names.some(x => x.en === en && Math.abs(x.s - n.s) < 3000)) return;
+    const [x, z] = xz(coords), el = document.createElement('span');
+    if (kind) el.className = 'dig';
+    el.hidden = true;
+    $('names').append(el);
+    names.push({ en, he: he || en, s: n.s, kind, el, pos: new THREE.Vector3(x, ground(coords) + 25, z) });
+}
+function buildNames() {
+    for (const f of json_Places_16.features) addName(f.geometry.coordinates, f.properties.English_Na, f.properties.Hebrew_Nam, 0);
+    for (const x of pools) addName([0, 1].map(i => x.ring.reduce((sum, p) => sum + p[i], 0) / x.ring.length), x.p['English Na'], x.p['Hebrew Nam'], 0);
+    for (const l of route.legs) if (l.tunnel) addName(route.at((l.start + l.end) / 2), l.tunnel.Name_Engli, l.tunnel['Name HE'], 0);
+    // The map has no Hebrew names for siphons and bridges; these are our translation.
+    const he = { 'Siphon Start': 'תחילת הסיפון', 'Siphon End': 'סוף הסיפון', 'Bridge Start': 'תחילת הגשר', 'Bridge End': 'סוף הגשר' };
+    for (const f of json_SiphonBridge_11.features) addName(f.geometry.coordinates, f.properties.Name_EN, he[f.properties.Name_EN], 1);
+    for (const f of json_DigsArticles_15.features) {
+        const p = f.properties, en = p.English_Name.trim();
+        if (/Solomon pool/.test(en)) continue;   // the pool is already named
+        addName(f.geometry.coordinates, en, p.Hebrew_Name.trim(), 1);
+    }
+    names.sort((a, b) => a.kind - b.kind);
+}
+const onScreen = new THREE.Vector3();
+function drawNames() {
+    // Keep names clear of the panels and of each other.
+    const taken = ['card', 'bar', 'mini'].map(id => $(id).getBoundingClientRect());
+    for (const n of names) {
+        onScreen.copy(n.pos).project(camera);
+        const x = (onScreen.x + 1) / 2 * innerWidth, y = (1 - onScreen.y) / 2 * innerHeight;
+        let show = onScreen.z < 1 && x > 0 && x < innerWidth && y > 0 && y < innerHeight && Math.abs(n.s - s) < 2500;
+        if (show) {
+            n.el.hidden = false;
+            const w = n.el.offsetWidth, h = n.el.offsetHeight, box = { left: x - w / 2, right: x + w / 2, top: y - h - 8, bottom: y - 8 };
+            show = !taken.some(b => box.left < b.right && box.right > b.left && box.top < b.bottom && box.bottom > b.top);
+            if (show) { taken.push(box); n.el.style.transform = `translate(${box.left}px,${box.top}px)`; }
+        }
+        n.el.hidden = !show;
+    }
+}
+
+// ---------- small 2D map: where the drop is ----------
+// Same background as the main map. Clicking it moves the drop to the nearest point of the path.
+const mini = L.map('mini', { zoomControl: !small, attributionControl: true }).setView([31.604, 35.151], 14);
+mini.attributionControl.setPrefix(false);
+L.tileLayer('https://tile.thunderforest.com/outdoors/{z}/{x}/{y}.png?apikey=386c32cff2054200938311a45cdfdbd8',
+    { maxZoom: 19, attribution: '© Thunderforest, © OpenStreetMap' }).addTo(mini);
+const latLng = p => [p[1], p[0]];
+L.polyline(Array.from({ length: 2001 }, (_, i) => latLng(route.at(route.total * i / 2000))), { color: '#0b6fb8', weight: 3 }).addTo(mini);
+const here = L.circleMarker([31.604, 35.151], { radius: 7, color: '#fff', weight: 3, fillColor: '#e02020', fillOpacity: 1 }).addTo(mini);
+let mapped = '';
+function showOnMap(p) {
+    const key = p.join();
+    if (key === mapped) return;   // while stopped the viewer may pan the small map freely
+    mapped = key;
+    here.setLatLng(latLng(p));
+    mini.setView(latLng(p), mini.getZoom(), { animate: false });
+}
+mini.on('click', e => {
+    const n = route.nearest([e.latlng.lng, e.latlng.lat]);
+    if (n.off > 400) return;
+    s = n.s;
+    playing = false;
+    picked = null;
+    stopIndex = -1;
+    $('play').textContent = t('play');
+});
+const placeMini = () => $('mini').style.bottom = innerHeight - $('bar').getBoundingClientRect().top + 8 + 'px';
+new ResizeObserver(placeMini).observe($('bar'));
+addEventListener('resize', placeMini);
+
+// ---------- controls ----------
+let s = 0, playing = false, stopIndex = -1, picked = null, ready = false, failed = false;
+
+function card() {
+    const [title, body] = failed ? ['', t('fail')] : !ready ? ['', t('loading')] : (picked || stops[Math.max(0, stopIndex)][1])();
+    const stop = stops[Math.max(0, stopIndex)], passed = ready && !picked && stop[2] !== undefined && s > stop[2];
+    $('card').children[0].textContent = passed ? `${t('passed')}: ${title}` : title;
+    $('card').children[1].innerText = body;
+}
+function labels() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+    $('play').textContent = t(playing ? 'pause' : 'play');
+    $('lang').textContent = t('lang');
+    $('back').textContent = t('back');
+    $('note').textContent = t('note');
+    $('seek').setAttribute('aria-label', t('km'));
+    $('speed').setAttribute('aria-label', '×');
+    $('jump').replaceChildren(new Option(t('jump'), ''), ...stops.map((x, i) => new Option(x[1]()[0], i)));
+    for (const n of names) n.el.textContent = n[lang];
+    card();
+}
+$('play').onclick = () => {
+    if (!playing && s >= route.total) s = 0;
+    playing = !playing;
+    picked = null;
+    $('play').textContent = t(playing ? 'pause' : 'play');
+    card();
+};
+$('lang').onclick = () => { lang = lang === 'en' ? 'he' : 'en'; labels(); };
+$('seek').oninput = e => { s = e.target.value / 1000 * route.total; picked = null; card(); };
+$('jump').onchange = e => {
+    if (e.target.value !== '') { s = stops[e.target.value][0]; stopIndex = -1; picked = null; }
+    e.target.value = '';
+};
+
+// A click (not a drag): on the drop it stops or starts; on the path it moves the drop there
+// and stops; on a tunnel or pool it also shows the details.
+const screenDist = (v, e) => {
+    onScreen.copy(v).project(camera);
+    return onScreen.z < 1 ? Math.hypot((onScreen.x + 1) / 2 * innerWidth - e.clientX, (1 - onScreen.y) / 2 * innerHeight - e.clientY) : Infinity;
+};
+let down;
+renderer.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
+renderer.domElement.addEventListener('pointerup', e => {
+    if (!ready || e.button || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+    const reach = e.pointerType === 'touch' ? 22 : 12;
+    if (screenDist(drop.position, e) < reach + 6) { $('play').click(); return; }
+    const v = new THREE.Vector3();
+    let best = null, near = reach;
+    for (let d = 0; d <= route.total; d += 10) {
+        const px = screenDist(pointAt(d, v), e);
+        if (px < near) { near = px; best = d; }
+    }
+    const ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), camera);
+    const hit = ray.intersectObjects(pickable)[0];
+    if (best !== null) { s = best; playing = false; $('play').textContent = t('play'); }
+    if (best !== null || hit) { picked = hit ? hit.object.userData.info : null; stopIndex = -1; card(); }
+    if (best !== null) stopIndex = stops.reduce((i, x, j) => s >= x[0] - 60 ? j : i, 0);
+});
+addEventListener('keydown', e => {
+    if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); $('play').click(); }
+});
+
+// The camera rises just enough that no hill comes between it and the drop.
+function liftNeeded(dropPos) {
+    const off = camera.position.clone().sub(dropPos);
+    const flat = Math.hypot(off.x, off.z), dist = off.length();
+    let need = 0;
+    for (let i = 1; i <= 60; i++) {
+        const d = flat * (i / 60) ** 2;          // more samples close to the drop
+        if (d < 25) continue;
+        const lon = LON0 + (dropPos.x + off.x / flat * d) / (K * COS), lat = LAT0 - (dropPos.z + off.z / flat * d) / K;
+        const from = Math.max(dropPos.y, ground(route.at(s)));
+        need = Math.max(need, Math.atan2(ground([lon, lat]) + 20 - from, d));
+    }
+    return { need: Math.min(need, 1.45), flat, dist, have: Math.atan2(off.y, flat), off };
+}
+
+// ---------- animation ----------
+const target = new THREE.Vector3(), move = new THREE.Vector3(), clock = new THREE.Clock();
+const last = new THREE.Vector3(), own = new THREE.Vector3();
+let fade = 1, zoom = 1, lift = 0, lifted = false;
+function frame() {
+    if (lifted) camera.position.copy(own);   // go back to the viewer's own angle
+    const dt = Math.min(clock.getDelta(), 0.1);
+    const tunnel = route.legs.find(l => l.tunnel && s >= l.start && s < l.end);
+    if (playing) {
+        // Tunnels are short, so slow down: each takes a few seconds.
+        const speed = tunnel ? Math.min(SPEED, Math.max(20, (tunnel.end - tunnel.start) / 6)) : SPEED;
+        s += speed * +$('speed').value * dt;
+        if (s >= route.total) { s = route.total; playing = false; $('play').textContent = t('play'); }
+    }
+    pointAt(s, target);
+    drop.position.copy(target);
+    sharpen(route.at(s));
+    showOnMap(route.at(s));
+    // Keep the viewer's chosen angle and zoom: move camera and target with the drop.
+    // While stopped the viewer may also drag the view elsewhere, so only follow actual movement.
+    if (playing) move.subVectors(target, controls.target); else move.subVectors(target, last);
+    camera.position.add(move);
+    controls.target.add(move);
+    last.copy(target);
+    // Move closer inside tunnels and back out after, on top of the viewer's own zoom.
+    const z = zoom + ((tunnel ? 0.4 : 1) - zoom) * Math.min(1, dt * 3);
+    camera.position.sub(controls.target).multiplyScalar(z / zoom).add(controls.target);
+    zoom = z;
+    controls.update();
+    drop.scale.setScalar(camera.position.distanceTo(target) * 0.008);
+
+    fade += ((tunnel ? 0.5 : 1) - fade) * Math.min(1, dt * 4);
+    for (const m of terrain.children) {
+        m.material.opacity = fade;
+        const see = fade < 0.99;
+        if (m.material.transparent !== see) {
+            m.material.transparent = see;
+            m.material.depthWrite = !see;
+            m.material.needsUpdate = true;
+        }
+    }
+
+    let i = 0;
+    while (i + 1 < stops.length && s >= stops[i + 1][0] - 60) i++;
+    if (i !== stopIndex) { stopIndex = i; if (playing) picked = null; card(); }
+    else if (stops[i][2] !== undefined) card();
+    $('seek').value = s / route.total * 1000;
+    $('readout').textContent = `${(s / 1000).toFixed(1)} ${t('km')} · ≈${Math.round(route.height(s))} ${t('asl')}`;
+    own.copy(camera.position);
+    const v = liftNeeded(target);
+    const want = Math.max(0, v.need - v.have);
+    lift += (want - lift) * Math.min(1, dt * (want > lift ? 6 : 1));   // up fast, down gently
+    lifted = lift > 0.001;
+    if (lifted) {
+        const up = Math.min(v.have + lift, 1.5), across = Math.cos(up) * v.dist / v.flat;
+        camera.position.set(target.x + v.off.x * across, target.y + Math.sin(up) * v.dist, target.z + v.off.z * across);
+        camera.lookAt(controls.target);
+    }
+    camera.updateMatrixWorld();
+    renderer.render(scene, camera);
+    drawNames();
+}
+
+async function start() {
+    labels();
+    // Terrain tiles along the route and one ring around them.
+    const on = new Set(), all = new Set();
+    for (let d = 0; d <= route.total; d += 200) {
+        const p = route.at(d), x = Math.floor(tx(p[0])), y = Math.floor(ty(p[1]));
+        on.add(x + '/' + y);
+        for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) all.add((x + i) + '/' + (y + j));
+    }
+    await Promise.all([...all].map(k => loadDem(...k.split('/').map(Number))));
+    for (const k of all) addTile(...k.split('/').map(Number), on.has(k) ? (small ? 1 : 2) : 1);
+    buildRoute();
+    buildNames();
+    labels();
+    pointAt(0, controls.target);
+    last.copy(controls.target);
+    camera.position.copy(controls.target).add(new THREE.Vector3(250, 700, 1100));
+    ready = true;
+    card();
+    window.drop = { seek: v => { s = v; picked = null; }, route };   // for testing
+    renderer.setAnimationLoop(frame);
+}
+start().catch(e => { console.error(e); failed = true; card(); });
+</script>
+</body>
+</html>

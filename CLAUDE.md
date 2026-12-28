@@ -182,6 +182,11 @@ deployed as a static site via GitHub Pages with a custom domain.
   adding a new source: pick the correct chronological slot, and decide
   whether it needs a PDF (add to `pdfs/`) or is citation-only.
 
+- **drop.html** (3D water drop, 2026-12-28) is hand-made: Three.js from a CDN, no
+  build step. `js/drop-route.js` chains the route from `data/*.js` by file name,
+  feature index and tunnel name, so **after a QGIS re-export** check the
+  `<script src>` suffixes and indices and run `node tests/drop-route.test.js`.
+
 ## Gotchas
 - `body { height: 100vh; overflow: auto; }` swallows `margin-bottom` on the
   last in-flow element — it won't show up when scrolled to the bottom. Use
