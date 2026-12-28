@@ -121,8 +121,10 @@ deployed as a static site via GitHub Pages with a custom domain.
   purpose: it is Amit's reconstruction. The Artas spring channel (fid 3) did
   not supply Herodium's pool; keep it a separate colour.
   Features with `Group: Survey` (fid 100 + point number) are the appendix points of
-  Amit 1994: placed from its old Israel grid references (EPSG:28191), or, where it
-  gives none, read off its map and snapped to the line. fid 7 (Artas bathhouse) is
+  Amit 1994. The spring channel (fid 3) was refitted on 2026-12-28 to pass through
+  the 100 m square of every old Israel grid reference he gives (EPSG:28191; the
+  reference is the square's south-west corner), and each point sits on the line inside
+  its square. Points with no reference are read off his map and snapped. fid 7 (Artas bathhouse) is
   an approximate position.
 - **Hover fix (2026-12-26, re-apply after QGIS re-export):**
   `js/multi-style-layer.js` has a hand-added `resetStyle` override. Without it,
