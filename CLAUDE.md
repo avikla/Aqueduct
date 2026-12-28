@@ -109,6 +109,14 @@ deployed as a static site via GitHub Pages with a custom domain.
   built at page load, so without it every photo downloads at once.
   `false-start-*.jpg` are from HolyLandPhotos.org (copyrighted, credit required;
   5 or more of its images on one site need express permission).
+- **Herodium water supply (2026-12-27, re-apply after QGIS re-export):**
+  `data/Herodium_18.js` is hand-made: routes traced from the map (p. 17) in
+  Amit 1994, Cathedra 71, fitted to its Old Israel Grid ticks (about 100 m
+  accuracy). In `Aqueduct.html` it needs the `<script>` tag, the block
+  starting "Herodium water supply, traced from", the `overlaysTree` group and
+  the `.css_Herodium_18` rule. The pools-to-Artas line (fid 1) is dotted on
+  purpose: it is Amit's reconstruction. The Artas spring channel (fid 3) did
+  not supply Herodium's pool; keep it a separate colour.
 - **Hover fix (2026-12-26, re-apply after QGIS re-export):**
   `js/multi-style-layer.js` has a hand-added `resetStyle` override. Without it,
   layers drawn twice (e.g. tunnels) stay default blue after a mouse hover.
