@@ -159,7 +159,9 @@ deployed as a static site via GitHub Pages with a custom domain.
   two approximate bridge points in `data/SiphonBridge_11.js` ("Older bridge (15
   piers)", "Hinnom Valley bridge"), plus the `Info` and `Source` rows in
   `pop_SiphonBridge_11`. Their Hebrew names are translated by hand and repeated in
-  `drop.html`. Ein Salah is 810 m and Ein Wadi Biyar 870 m, per the article. All of
+  `drop.html`. Ein Salah is 810 m, per the article. Ein Wadi Biyar is
+  852.5 m, the channel base beside the spring in `pdfs/2021 Biyar.pdf` (the usual 870 m
+  is above the ground there); `data/Elevation_Points_14.js` has the same value. All of
   it is in `Aqueduct-Latest` too (`Siphon-Bridge.shp`, `Places.shp`).
 - **Performance patch (2026-09-09, re-apply after QGIS re-export):** all
   `<script src>` tags in `Aqueduct.html` (vendor + `data/*.js`) carry
