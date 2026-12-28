@@ -57,6 +57,8 @@
         [data-tooltip].tooltip-left::after { right: calc(100% + 8px); transform: translateY(-50%); }
         [data-tooltip]:hover::after, [data-tooltip]:focus::after { opacity: 1; }
         /* small map (phones): one thing at a time, so nothing covers anything else */
+            /* short info box: let it be as wide as its lines */
+            #abstract.abstractUncollapsed { max-width: calc(100vw - 40px); }
         @media (max-width: 600px), (max-height: 450px) {
             .info h2 { font-size: 15px; margin: 0; }
             .leaflet-control-measure { max-width: calc(100vw - 80px); box-sizing: border-box; }
@@ -185,7 +187,7 @@
             abstract.show = function () {
                 this._div.classList.remove("abstract");
                 this._div.classList.add("abstractUncollapsed");
-                this._div.innerHTML = 'Prepared by Avi Klayman - avi@meteor.co.il<br /><br />This work summarizes numerous research findings and documents regarding the precise routes of the Roman-era aqueducts leading into Jerusalem. Each tunnel is mapped with exact geographical coordinates. <br /><br />Any feedback or suggestions are welcome.<br /><br />Distributed under CC BY-NC-ND: This license enables reusers to copy and distribute the material in any medium or format in unadapted form only, for noncommercial purposes only, and only so long as attribution is given to the creator. CC BY-NC-ND includes the following elements:<br />* BY: credit must be given to the creator.<br />* NC: Only noncommercial uses of the work are permitted.<br />* ND: No derivatives or adaptations of the work are permitted';
+                this._div.innerHTML = '<span style="display:inline-block;white-space:nowrap">© 2024–2027 Avi Klayman · CC BY-NC-ND<br />avi@meteor.co.il<br />Some routes are approximate.<br /><a href="./#bibliography" target="_top">Sources and full licence</a></span>';
         };
         abstract.addTo(map);
         window.abstract = abstract; // the inline onmouseenter/onmouseleave handlers need a global
@@ -436,7 +438,7 @@
                         <td class="visible-with-data" id="Name"colspan="2"><strong>Name English:</strong><br />' + (feature.properties['Name'] !== null ? autolinker.link(feature.properties['Name'].toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td class="visible-with-data" id="Name_HE"colspan="2"><strong>Name_HE</strong><br />' + (feature.properties['Name_HE'] !== null ? autolinker.link(feature.properties['Name_HE'].toLocaleString()) : '') + '</td>\
+                        <td class="visible-with-data" id="Name_HE"colspan="2"><strong>Name Hebrew:</strong><br />' + (feature.properties['Name_HE'] !== null ? autolinker.link(feature.properties['Name_HE'].toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
                         <td class="visible-with-data" id="Length_m"colspan="2"><strong>Length (m):</strong><br />' + (feature.properties['Length_m'] !== null ? autolinker.link(feature.properties['Length_m'].toLocaleString()) : '') + '</td>\
@@ -601,13 +603,13 @@
             });
             var popupContent = '<table>\
                     <tr>\
-                        <td class="visible-with-data" id="Name-HE"colspan="2"><strong>Name-HE</strong><br />' + (feature.properties['Name-HE'] !== null ? autolinker.link(feature.properties['Name-HE'].toLocaleString()) : '') + '</td>\
+                        <td class="visible-with-data" id="Name-HE"colspan="2"><strong>Name Hebrew:</strong><br />' + (feature.properties['Name-HE'] !== null ? autolinker.link(feature.properties['Name-HE'].toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td class="visible-with-data" id="Name-EN"colspan="2"><strong>Name-EN</strong><br />' + (feature.properties['Name-EN'] !== null ? autolinker.link(feature.properties['Name-EN'].toLocaleString()) : '') + '</td>\
+                        <td class="visible-with-data" id="Name-EN"colspan="2"><strong>Name English:</strong><br />' + (feature.properties['Name-EN'] !== null ? autolinker.link(feature.properties['Name-EN'].toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td class="visible-with-data" id="Length_m"colspan="2"><strong>Length_m</strong><br />' + (feature.properties['Length_m'] !== null ? autolinker.link(feature.properties['Length_m'].toLocaleString()) : '') + '</td>\
+                        <td class="visible-with-data" id="Length_m"colspan="2"><strong>Length (m):</strong><br />' + (feature.properties['Length_m'] !== null ? autolinker.link(feature.properties['Length_m'].toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -663,7 +665,7 @@
                         <td class="visible-with-data" id="Link"colspan="2"><strong>Link:</strong><br />' + (feature.properties['Link'] !== null ? autolinker.link(feature.properties['Link'].toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td class="visible-with-data" id="Name_HE"colspan="2"><strong>Name_HE</strong><br />' + (feature.properties['Name_HE'] !== null ? autolinker.link(feature.properties['Name_HE'].toLocaleString()) : '') + '</td>\
+                        <td class="visible-with-data" id="Name_HE"colspan="2"><strong>Name Hebrew:</strong><br />' + (feature.properties['Name_HE'] !== null ? autolinker.link(feature.properties['Name_HE'].toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
                         <td class="visible-with-data" id="Length-M"colspan="2"><strong>Length (m):</strong><br />' + (feature.properties['Length-M'] !== null ? autolinker.link(feature.properties['Length-M'].toLocaleString()) : '') + '</td>\
@@ -746,13 +748,10 @@
             });
             var popupContent = '<table>\
                     <tr>\
-                        <td class="visible-with-data" id="Name"colspan="2"><strong>Englsih Name:</strong><br />' + (feature.properties['Name'] !== null ? autolinker.link(feature.properties['Name'].toLocaleString()) : '') + '</td>\
+                        <td class="visible-with-data" id="Name"colspan="2"><strong>Name English:</strong><br />' + (feature.properties['Name'] !== null ? autolinker.link(feature.properties['Name'].toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['Order'] !== null ? autolinker.link(feature.properties['Order'].toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td class="visible-with-data" id="Name_HE"colspan="2"><strong>Name_HE</strong><br />' + (feature.properties['Name_HE'] !== null ? autolinker.link(feature.properties['Name_HE'].toLocaleString()) : '') + '</td>\
+                        <td class="visible-with-data" id="Name_HE"colspan="2"><strong>Name Hebrew:</strong><br />' + (feature.properties['Name_HE'] !== null ? autolinker.link(feature.properties['Name_HE'].toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
                         <td class="visible-with-data" id="Length_m"colspan="2"><strong>Length (m):</strong><br />' + (feature.properties['Length_m'] !== null ? autolinker.link(feature.properties['Length_m'].toLocaleString()) : '') + '</td>\
@@ -805,13 +804,13 @@
             });
             var popupContent = '<table>\
                     <tr>\
-                        <td colspan="2"><strong>Name_EN</strong><br />' + (feature.properties['Name_EN'] !== null ? autolinker.link(feature.properties['Name_EN'].toLocaleString()) : '') + '</td>\
+                        <td class="visible-with-data" id="Name_EN" colspan="2"><strong>Name English:</strong><br />' + (feature.properties['Name_EN'] !== null ? autolinker.link(feature.properties['Name_EN'].toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2"><strong>Name_HE</strong><br />' + (feature.properties['Name_HE'] !== null ? autolinker.link(feature.properties['Name_HE'].toLocaleString()) : '') + '</td>\
+                        <td class="visible-with-data" id="Name_HE" colspan="2"><strong>Name Hebrew:</strong><br />' + (feature.properties['Name_HE'] !== null ? autolinker.link(feature.properties['Name_HE'].toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td class="visible-with-data" id="Link"colspan="2"><strong>Link</strong><br />' + (feature.properties['Link'] !== null ? autolinker.link(feature.properties['Link'].toLocaleString()) : '') + '</td>\
+                        <td class="visible-with-data" id="Link"colspan="2"><strong>Link:</strong><br />' + (feature.properties['Link'] !== null ? autolinker.link(feature.properties['Link'].toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -880,7 +879,7 @@
                         <td class="visible-with-data" id="Name HE"colspan="2"><strong>Name Hebrew:</strong><br />' + (feature.properties['Name HE'] !== null ? autolinker.link(feature.properties['Name HE'].toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td class="visible-with-data" id="Length_m"colspan="2"><strong>Length_m</strong><br />' + (feature.properties['Length_m'] !== null ? autolinker.link(feature.properties['Length_m'].toLocaleString()) : '') + '</td>\
+                        <td class="visible-with-data" id="Length_m"colspan="2"><strong>Length (m):</strong><br />' + (feature.properties['Length_m'] !== null ? autolinker.link(feature.properties['Length_m'].toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
                         <td class="visible-with-data" id="Photo" colspan="2">' + (feature.properties['Photo'] || '') + '</td>\
@@ -958,7 +957,7 @@
                         <td class="visible-with-data" id="TunnelName"colspan="2"><strong>Tunnel Name:</strong><br />' + (feature.properties['TunnelName'] !== null ? autolinker.link(feature.properties['TunnelName'].toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td class="visible-with-data" id="Shaft No"colspan="2"><strong>Shaft No: </strong><br />' + (feature.properties['Shaft No'] !== null ? autolinker.link(feature.properties['Shaft No'].toLocaleString()) : '') + '</td>\
+                        <td class="visible-with-data" id="Shaft No"colspan="2"><strong>Shaft No:</strong><br />' + (feature.properties['Shaft No'] !== null ? autolinker.link(feature.properties['Shaft No'].toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -1026,7 +1025,7 @@
                         <td class="visible-with-data" id="Height_m"colspan="2"><strong>Height (m):</strong><br />' + (feature.properties['Height_m'] !== null ? autolinker.link(feature.properties['Height_m'].toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td class="visible-with-data" id="CapacityCM"colspan="2"><strong>Capacity (CM):</strong><br />' + (feature.properties['CapacityCM'] !== null ? autolinker.link(feature.properties['CapacityCM'].toLocaleString()) : '') + '</td>\
+                        <td class="visible-with-data" id="CapacityCM"colspan="2"><strong>Capacity (m³):</strong><br />' + (feature.properties['CapacityCM'] !== null ? autolinker.link(feature.properties['CapacityCM'].toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
                         <td class="visible-with-data" id="Length"colspan="2"><strong>Length (m):</strong><br />' + (feature.properties['Length'] !== null ? autolinker.link(feature.properties['Length'].toLocaleString()) : '') + '</td>\
@@ -1183,10 +1182,10 @@
                         <td class="visible-with-data" id="Height_m"colspan="2"><strong>Height (m):</strong><br />' + (feature.properties['Height_m'] !== null ? autolinker.link(feature.properties['Height_m'].toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td class="visible-with-data" id="Link"colspan="2"><strong>Link</strong><br />' + (feature.properties['Link'] !== null ? autolinker.link(feature.properties['Link'].toLocaleString()) : '') + '</td>\
+                        <td class="visible-with-data" id="Link"colspan="2"><strong>Link:</strong><br />' + (feature.properties['Link'] !== null ? autolinker.link(feature.properties['Link'].toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td class="visible-with-data" id="Cap_Y_C"colspan="2"><strong>Yearly Capacity (m3):</strong><br />' + (feature.properties['Cap_Y_C'] !== null ? autolinker.link(feature.properties['Cap_Y_C'].toLocaleString()) : '') + '</td>\
+                        <td class="visible-with-data" id="Cap_Y_C"colspan="2"><strong>Yearly Capacity (m³):</strong><br />' + (feature.properties['Cap_Y_C'] !== null ? autolinker.link(feature.properties['Cap_Y_C'].toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -1199,16 +1198,16 @@
         function style_Places_16_0() {
             return {
                 pane: 'pane_Places_16',
-                radius: 4.0,
+                radius: 5.0,
                 opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
+                color: 'rgba(13,71,161,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 1,
+                weight: 3,
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(183,72,75,1.0)',
+                fillColor: 'rgba(255,255,255,1.0)',
                 interactive: true,
             }
         }

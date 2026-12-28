@@ -141,6 +141,20 @@ deployed as a static site via GitHub Pages with a custom domain.
   phone's. Keep the attribution excluded from the hiding. Also re-apply
   `window.abstract = abstract;` after `abstract.addTo(map)`: without it the
   "i" button is dead (same cause as `window.map` below).
+- **Review fixes (2026-12-28, re-apply after QGIS re-export):** Hezekiah
+  Tunnel `Length_m` in `data/Tunnels_12.js` is the surveyed 533 m, not the
+  longer drawn line. Both upper-aqueduct estimate routes draw purple (the style
+  cases say "Estimate A/B" but the names are "Upper Estimate A/B", so the
+  default applies); `legend/Estimatepath_9_Estimate*.png` were made purple to match.
+  "English Name" popup label in `pop_Knownpath_10` was hand-corrected. Asher
+  Winer `Year` (2012) and "Ein Artas" are fixed in the QGIS data as well.
+- **Legend, springs and popup labels (2026-12-28, re-apply after QGIS
+  re-export):** springs/places are white with a blue ring (`style_Places_16_0`,
+  `legend/Places_16.png`, and the QGIS symbol). Popup labels are readable
+  ("Name Hebrew:", "Length (m):", "Capacity (m³):"), the unlabelled `Order` row
+  is gone and `pop_SiphonBridge_11` hides empty rows. The "i" box is deliberately four short lines (licence, e-mail, "approximate",
+  link to the page sources); the long text lives on the page. It carries
+  the copyright line. The system is "Hasmonean and Roman", not "Roman-era".
 - **Performance patch (2026-09-09, re-apply after QGIS re-export):** all
   `<script src>` tags in `Aqueduct.html` (vendor + `data/*.js`) carry
   `defer`; the big inline map-init `<script>` is wrapped in
