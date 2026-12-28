@@ -1369,10 +1369,10 @@
                     }
                 }
             });
-            var herodiumLabel = {5: 'Great pool', 6: 'Herodium cisterns'}[feature.properties['fid']];
+            var herodiumLabel = {5: 'Great pool', 6: 'Cisterns', 8: 'Herodium'}[feature.properties['fid']];
             if (herodiumLabel) {
-                var isPool = feature.properties['fid'] === 5;
-                layer.bindTooltip(herodiumLabel, {permanent: true, direction: isPool ? 'right' : 'bottom', offset: isPool ? [6, 0] : [0, 6], className: 'css_Herodium_18'});
+                var onRight = feature.properties['fid'] !== 8;
+                layer.bindTooltip(herodiumLabel, {permanent: true, direction: onRight ? 'right' : 'bottom', offset: onRight ? [6, 0] : [0, 6], className: 'css_Herodium_18'});
             }
         }
         map.createPane('pane_Herodium_18');
