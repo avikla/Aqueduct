@@ -111,8 +111,11 @@ deployed as a static site via GitHub Pages with a custom domain.
   5 or more of its images on one site need express permission).
 - **Herodium water supply (2026-12-27, re-apply after QGIS re-export):**
   `data/Herodium_18.js` is hand-made: routes traced from the map (p. 17) in
-  Amit 1994, Cathedra 71, fitted to its Old Israel Grid ticks (about 100 m
-  accuracy). In `Aqueduct.html` it needs the `<script>` tag, the block
+  Amit 1994, Cathedra 71, then refitted (2026-12-28) along contours of the
+  Copernicus GLO-30 terrain model so the level drops in the direction of flow
+  (rises of a few metres are model noise). They are a reconstruction, off by
+  up to a couple of hundred metres; do not restore the raw trace. The great
+  pool point is taken from satellite imagery. In `Aqueduct.html` it needs the `<script>` tag, the block
   starting "Herodium water supply, traced from", the `overlaysTree` group and
   the `.css_Herodium_18` rule. The pools-to-Artas line (fid 1) is dotted on
   purpose: it is Amit's reconstruction. The Artas spring channel (fid 3) did
