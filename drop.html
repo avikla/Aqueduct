@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <link rel="stylesheet" href="css/leaflet.css">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+<link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Journey of a water drop to Jerusalem | מסע של טיפת מים לירושלים</title>
 <meta name="description" content="3D animation: a water drop travels from Ein Kuzeiva through Solomon's Pools to the Temple Mount.">
@@ -158,8 +160,17 @@ const image = src => new Promise((ok, no) => {
     i.src = src;
 });
 
+// Two addresses of the same public bucket: if one stalls or fails, try the other.
+// A tile that still fails is left flat rather than stopping the whole page.
+const DEM_HOSTS = ['https://s3.amazonaws.com/elevation-tiles-prod', 'https://elevation-tiles-prod.s3.amazonaws.com'];
+const within = (ms, promise) => Promise.race([promise, new Promise((_, no) => setTimeout(no, ms))]);
 async function loadDem(x, y) {
-    const img = await image(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${Z}/${x}/${y}.png`);
+    let img = null;
+    for (const host of [...DEM_HOSTS, ...DEM_HOSTS]) {
+        img = await within(5000, image(`${host}/terrarium/${Z}/${x}/${y}.png`)).catch(() => null);
+        if (img) break;
+    }
+    if (!img) return false;
     const c = document.createElement('canvas');
     c.width = c.height = 256;
     const g = c.getContext('2d', { willReadFrequently: true });
@@ -167,6 +178,7 @@ async function loadDem(x, y) {
     const d = g.getImageData(0, 0, 256, 256).data, h = new Float32Array(65536);
     for (let i = 0; i < 65536; i++) h[i] = d[4 * i] * 256 + d[4 * i + 1] + d[4 * i + 2] / 256 - 32768;
     dem.set(x + '/' + y, h);
+    return true;
 }
 
 // Height in metres at fractional tile coordinates, blended across tile edges.
@@ -202,7 +214,7 @@ function makeGround(x, y, size, segments, zoomLevel) {
     const g = canvas.getContext('2d');
     g.fillStyle = '#a79a80';
     g.fillRect(0, 0, canvas.width, canvas.height);
-    const map = new THREE.CanvasTexture(canvas);
+    const map = new THREE.CanvasTexture(canvas);   // tan until the imagery arrives
     map.colorSpace = THREE.SRGBColorSpace;
     map.anisotropy = renderer.capabilities.getMaxAnisotropy();
     const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map, side: THREE.DoubleSide }));
@@ -421,6 +433,14 @@ $('play').onclick = () => {
     $('play').textContent = t(playing ? 'pause' : 'play');
     card();
 };
+// The main page opens this one in a new tab, so "back" closes the tab. Opened directly,
+// the tab cannot be closed and the link goes to the main page.
+$('back').onclick = e => {
+    if (history.length > 1) return;
+    e.preventDefault();
+    close();
+    setTimeout(() => location.href = 'index.html', 300);
+};
 $('lang').onclick = () => { lang = lang === 'en' ? 'he' : 'en'; labels(); };
 $('seek').oninput = e => { s = e.target.value / 1000 * route.total; picked = null; card(); };
 $('jump').onchange = e => {
@@ -544,8 +564,20 @@ async function start() {
         on.add(x + '/' + y);
         for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) all.add((x + i) + '/' + (y + j));
     }
-    await Promise.all([...all].map(k => loadDem(...k.split('/').map(Number))));
-    for (const k of all) addTile(...k.split('/').map(Number), on.has(k) ? (small ? 1 : 2) : 1);
+    const num = k => k.split('/').map(Number);
+    const show = k => addTile(...num(k), on.has(k) ? (small ? 1 : 2) : 1);
+    // First the ground around the start, so there is something to see at once.
+    const [sx, sy] = [Math.floor(tx(route.at(0)[0])), Math.floor(ty(route.at(0)[1]))];
+    const first = [...all].filter(k => Math.abs(num(k)[0] - sx) <= 1 && Math.abs(num(k)[1] - sy) <= 1);
+    if (!(await Promise.all(first.map(k => loadDem(...num(k))))).some(Boolean)) throw new Error('no terrain');
+    first.forEach(show);
+    const startAt = xz(route.at(0));
+    controls.target.set(startAt[0], ground(route.at(0)) + 6, startAt[1]);
+    camera.position.copy(controls.target).add(new THREE.Vector3(250, 700, 1100));
+    controls.update();
+    renderer.setAnimationLoop(() => renderer.render(scene, camera));
+    // Then the rest of the route.
+    await Promise.all([...all].filter(k => !first.includes(k)).map(async k => { await loadDem(...num(k)); show(k); }));
     buildRoute();
     buildNames();
     labels();
