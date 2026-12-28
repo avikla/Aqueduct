@@ -156,8 +156,8 @@ deployed as a static site via GitHub Pages with a custom domain.
   link to the page sources); the long text lives on the page. It carries
   the copyright line. The system is "Hasmonean and Roman", not "Roman-era".
 - **Amit & Gibson 2014 additions (2026-12-28, re-apply after QGIS re-export):**
-  two approximate bridge points in `data/SiphonBridge_11.js` ("Older bridge (15
-  piers)", "Hinnom Valley bridge"), plus the `Info` and `Source` rows in
+  two approximate bridge points in `data/SiphonBridge_11.js` ("Ancient Bridge
+  (15 support pillars)", "Hinnom Valley bridge"), plus the `Info` and `Source` rows in
   `pop_SiphonBridge_11`. Their Hebrew names are translated by hand and repeated in
   `drop.html`. Ein Salah is 810 m, per the article. Ein Wadi Biyar is
   852.5 m, the channel base beside the spring in `pdfs/2021 Biyar.pdf` (the usual 870 m
