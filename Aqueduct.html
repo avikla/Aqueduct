@@ -670,6 +670,12 @@
                     <tr>\
                         <td class="visible-with-data" id="Length-M"colspan="2"><strong>Length (m):</strong><br />' + (feature.properties['Length-M'] !== null ? autolinker.link(feature.properties['Length-M'].toLocaleString()) : '') + '</td>\
                     </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Info" colspan="2"><strong>About:</strong><br />' + (feature.properties['Info'] || '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Source" colspan="2"><strong>Source:</strong><br />' + (feature.properties['Source'] || '') + '</td>\
+                    </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
 			layer.on('popupopen', function(e) {
@@ -756,6 +762,12 @@
                     <tr>\
                         <td class="visible-with-data" id="Length_m"colspan="2"><strong>Length (m):</strong><br />' + (feature.properties['Length_m'] !== null ? autolinker.link(feature.properties['Length_m'].toLocaleString()) : '') + '</td>\
                     </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Info" colspan="2"><strong>About:</strong><br />' + (feature.properties['Info'] || '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Source" colspan="2"><strong>Source:</strong><br />' + (feature.properties['Source'] || '') + '</td>\
+                    </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
 			layer.on('popupopen', function(e) {
@@ -764,13 +776,14 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Knownpath_10_0() {
+        function style_Knownpath_10_0(feature) {
+            var byzantine = feature && feature.properties['Name'] === 'Mamilla Street Aqueduct';
             return {
                 pane: 'pane_Knownpath_10',
                 opacity: 1,
                 color: 'rgba(72,157,231,1.0)',
-                dashArray: '',
-                lineCap: 'square',
+                dashArray: byzantine ? '8,10' : '',
+                lineCap: byzantine ? 'butt' : 'square',
                 lineJoin: 'bevel',
                 weight: 6.0,
                 fillOpacity: 0,
@@ -1120,6 +1133,12 @@
                     </tr>\
                     <tr>\
                         <td class="visible-with-data" id="חוקרים"colspan="2"><strong>Researchers:</strong><br />' + (feature.properties['חוקרים'] !== null ? autolinker.link(feature.properties['חוקרים'].toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Info" colspan="2"><strong>About:</strong><br />' + (feature.properties['Info'] || '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Source" colspan="2"><strong>Source:</strong><br />' + (feature.properties['Source'] || '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);

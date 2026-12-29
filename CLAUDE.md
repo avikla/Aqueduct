@@ -163,6 +163,16 @@ deployed as a static site via GitHub Pages with a custom domain.
   852.5 m, the channel base beside the spring in `pdfs/2021 Biyar.pdf` (the usual 870 m
   is above the ground there); `data/Elevation_Points_14.js` has the same value. All of
   it is in `Aqueduct-Latest` too (`Siphon-Bridge.shp`, `Places.shp`).
+- **Gurevich 2020 additions (2026-12-29, re-apply after QGIS re-export):**
+  "Upper Mamilla-Hezkiya" is now "Mamilla Street Aqueduct", drawn dashed by
+  `style_Knownpath_10_0` (matches on `Name`; the QGIS symbol is not dashed).
+  `pop_Knownpath_10`, `pop_Estimatepath_9` and `pop_DigsArticles_15` have
+  hand-added `Info` and `Source` rows. Mamila Pool has `Date`/`Info`/`Source`,
+  St Clare Convent is dig fid 78 (position converted from the excavation's grid
+  reference 221436/629902, EPSG:2039). The data is in `Aqueduct-Latest` too.
+  The dispute is real (Amit and Gibson 2014 disagree): keep it marked as disputed.
+  The page's upper aqueduct length (11,424 m) counts traced segments only, without
+  the Mamilla channel or the estimate routes.
 - **Performance patch (2026-09-09, re-apply after QGIS re-export):** all
   `<script src>` tags in `Aqueduct.html` (vendor + `data/*.js`) carry
   `defer`; the big inline map-init `<script>` is wrapped in
