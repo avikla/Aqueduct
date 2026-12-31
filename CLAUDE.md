@@ -53,7 +53,7 @@ deployed as a static site via GitHub Pages with a custom domain.
 
 ## Conventions
 - **First screen (2026-12-31):** `.app` in index.html is a side panel plus
-  the map (title, map, then buttons on narrow screens). The five system
+  the map (title, map, then buttons on narrow screens). The six system
   buttons call `window.showSystem(name, leftRoom)` inside `Aqueduct.html`
   (**re-apply after QGIS re-export**, after `lay.addTo(map)`; update its layer
   list if a layer is renamed). Keep its `setTimeout`: called straight from the

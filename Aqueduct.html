@@ -1464,6 +1464,7 @@
         window.showSystem = function (name, leftRoom) {
             var layers = {
                 gihon: [layer_GihonTunnels_17, layer_GihonWater_17],
+                pools: [layer_Pools_14],
                 feeders: [layer_KuzeivatoArrub_2, layer_FuredistoArrub_3, layer_ArrubtoSolomon_4, layer_BiyartoSolomon_5],
                 lower: [layer_North_8, layer_Central_7, layer_South_6],
                 upper: [layer_Knownpath_10, layer_Estimatepath_9, layer_SiphonBridge_11],
@@ -1473,7 +1474,10 @@
             var bounds = L.latLngBounds([]);
             layers.forEach(function (layer) {
                 if (!map.hasLayer(layer)) { map.addLayer(layer); }
-                bounds.extend(layer.getBounds());
+                if (name !== 'pools') { bounds.extend(layer.getBounds()); return; }
+                layer.eachLayer(function (pool) { // the layer also holds Jerusalem's pools
+                    if (/Solomon/.test(pool.feature.properties['English Na'])) { bounds.extend(pool.getBounds()); }
+                });
             });
             map.closePopup();
             // Deferred on purpose: run from the parent's call, L.Hash would resolve "#zoom/lat/lng"
