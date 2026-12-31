@@ -200,17 +200,18 @@
         .app { display: grid; grid-template-columns: 370px minmax(0, 1fr); height: 100vh; height: 100dvh; min-height: 560px; border-bottom: 1px solid #c5d0d0; }
         html[lang="he"] .app { direction: rtl; }
         .panel { display: flex; flex-direction: column; overflow-y: auto; color: #17282b; background: #fff; border-inline-end: 1px solid #c5d0d0; }
-        .panel-head { flex: none; background: #0f6f70; color: #fff; }
-        .head-photo { position: relative; display: flex; align-items: flex-end; height: 145px; padding: 0 20px; background: linear-gradient(to bottom, rgba(11,61,70,0) 35%, rgba(11,61,70,.75) 75%, #0c434c), url(images/Solomon-Pools-Efrat.jpg) center top / cover; }
+        .panel-head { flex: none; background: #0c434c; color: #fff; }
+        .head-photo { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; height: 250px; padding: 0 20px 6px; background: linear-gradient(to bottom, rgba(11,61,70,0) 55%, rgba(11,61,70,.7) 82%, #0c434c), url(images/Solomon-Pools-Efrat.jpg) center top / cover; }
         .head-photo small { position: absolute; top: 8px; left: 8px; padding: 2px 6px; border-radius: 4px; background: rgba(0,0,0,.55); font-size: 10px; }
         .panel-head h1 { margin: 0; font-size: 27px; line-height: 1.15; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
-        .head-text { display: flex; flex-direction: column; gap: 10px; padding: 8px 20px 6px; background: linear-gradient(to bottom, #0c434c, #0f6f70); }
+        .head-photo p { margin: 0; font-size: 13px; line-height: 1.35; text-shadow: 0 1px 5px rgba(0,0,0,.85); }
+        .head-text { display: flex; flex-direction: column; gap: 6px; padding: 2px 20px 4px; }
         .head-text p { margin: 0; font-size: 14px; line-height: 1.45; color: #d5efed; }
         .head-text .byline { font-size: 12px; }
         .head-text .byline a { color: #d5efed; }
-        .waves { display: block; width: 100%; height: 30px; }
+        .waves { display: block; width: 100%; height: 16px; }
         .panel-nav { display: flex; flex-wrap: wrap; gap: 8px; }
-        .panel-nav a, .panel-nav button { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; box-sizing: border-box; border: 1px solid rgba(255,255,255,.55); border-radius: 20px; background: transparent; color: #fff; font: bold 13px 'Trebuchet MS', Arial, sans-serif; text-decoration: none; cursor: pointer; }
+        .panel-nav a, .panel-nav button { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; box-sizing: border-box; border: 1px solid rgba(255,255,255,.55); border-radius: 20px; background: transparent; color: #fff; font: bold 13px 'Trebuchet MS', Arial, sans-serif; text-decoration: none; cursor: pointer; }
         .panel-nav a:first-child { background: #fff; border-color: #fff; color: #0b3d46; }
         .systems { display: flex; flex-direction: column; border-top: 1px solid #dde4e4; }
         .system { display: flex; align-items: center; gap: 12px; padding: 9px 20px; border: 0; border-bottom: 1px solid #dde4e4; background: #fff; color: inherit; font-family: 'Trebuchet MS', Arial, sans-serif; text-align: start; cursor: pointer; }
@@ -242,11 +243,11 @@
           .app { display: flex; flex-direction: column; height: auto; min-height: 0; }
           .panel { display: contents; }
           .panel-head { order: 1; }
-          .head-photo { height: 90px; padding: 0 12px; }
+          .head-photo { height: 170px; padding: 0 12px 6px; }
           .panel-head h1 { font-size: 22px; }
-          .head-text { padding: 6px 12px 2px; }
+          .head-text { padding: 4px 12px 2px; }
           .head-text .byline { display: none; }
-          .waves { height: 20px; }
+          .waves { height: 12px; }
           .stage { display: contents; }
           .map-container { order: 2; flex: none; height: 62vh; height: 62svh; min-height: 300px; border-block: 1px solid #c5d0d0; }
           .systems { order: 3; flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 10px 12px; border: 0; }
@@ -272,9 +273,9 @@
 				<div class="head-photo">
 					<small data-en="Photo: courtesy Efrat Municipality" data-he="צילום: באדיבות עיריית אפרת">Photo: courtesy Efrat Municipality</small>
 					<h1><span data-en="Water Routes to Jerusalem" data-he="מסלולי המים לירושלים">Water Routes to Jerusalem</span></h1>
+					<p><span data-en="Springs, tunnels and aqueducts of Jerusalem and Herodium" data-he="מעיינות, נקבות ואמות מים של ירושלים והרודיון">Springs, tunnels and aqueducts of Jerusalem and Herodium</span></p>
 				</div>
 				<div class="head-text">
-					<p><span data-en="Springs, tunnels and aqueducts of Jerusalem and Herodium" data-he="מעיינות, נקבות ואמות מים של ירושלים והרודיון">Springs, tunnels and aqueducts of Jerusalem and Herodium</span></p>
 					<p class="byline"><span data-en="Created by Avi Klayman" data-he="נוצר על ידי אבי קליימן">Created by Avi Klayman</span> · <a href="mailto:avi@meteor.co.il">avi@meteor.co.il</a></p>
 					<nav class="panel-nav">
 					<a href="#story"><span data-en="The story" data-he="הסיפור">The story</span></a>
