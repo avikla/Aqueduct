@@ -9,7 +9,7 @@
          gtag('config', 'G-VPWGKNPQMD');
 </script>
         <meta charset="utf-8">
-        <meta name="description" content="Interactive map and research summary of Jerusalem's ancient water systems: the Gihon-Siloah tunnels and pools, 82.5km of aqueducts via Solomon's Pools, and the water supply to Herodium.">
+        <meta name="description" content="Interactive map and research summary of Jerusalem's ancient water systems: the Gihon-Siloah tunnels and pools, 79km of aqueducts via Solomon's Pools, and the water supply to Herodium.">
         <meta name="Author" content="Avi Klayman">
         <meta name="keywords" content="Jerusalem aqueduct, Roman aqueduct, Solomon's Pools, Gihon Spring, Siloam Pool, Silowan, Hezekiah's Tunnel, Warren's Shaft, Herodium, ancient water supply, אמות המים לירושלים, בריכות שלמה, מעיין הגיחון, נקבת חזקיהו, השילוח, הרודיון">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -25,14 +25,14 @@
         <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
         <meta property="og:type" content="website">
         <meta property="og:title" content="Ancient Water Systems of Jerusalem and Herodium">
-        <meta property="og:description" content="Interactive map and research summary of Jerusalem's ancient water systems: the Gihon-Siloah tunnels and pools, 82.5km of aqueducts via Solomon's Pools, and the water supply to Herodium.">
+        <meta property="og:description" content="Interactive map and research summary of Jerusalem's ancient water systems: the Gihon-Siloah tunnels and pools, 79km of aqueducts via Solomon's Pools, and the water supply to Herodium.">
         <meta property="og:url" content="https://jerusalem.meteor.co.il/">
         <meta property="og:image" content="https://jerusalem.meteor.co.il/og-image.png?v=2">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Ancient Water Systems of Jerusalem and Herodium">
-        <meta name="twitter:description" content="Interactive map and research summary of Jerusalem's ancient water systems: the Gihon-Siloah tunnels and pools, 82.5km of aqueducts via Solomon's Pools, and the water supply to Herodium.">
+        <meta name="twitter:description" content="Interactive map and research summary of Jerusalem's ancient water systems: the Gihon-Siloah tunnels and pools, 79km of aqueducts via Solomon's Pools, and the water supply to Herodium.">
         <meta name="twitter:image" content="https://jerusalem.meteor.co.il/og-image.png?v=2">
         <title>Jerusalem Aqueducts, Gihon Spring &amp; Herodium Water | אמות המים לירושלים</title>
         <script type="application/ld+json">
@@ -45,7 +45,7 @@
               "name": "Ancient Water Systems of Jerusalem and Herodium",
               "url": "https://jerusalem.meteor.co.il/",
               "image": "https://jerusalem.meteor.co.il/og-image.png?v=2",
-              "description": "Interactive map and research summary of Jerusalem's ancient water systems: the Gihon-Siloah tunnels and pools, 82.5km of aqueducts via Solomon's Pools, and the water supply to Herodium.",
+              "description": "Interactive map and research summary of Jerusalem's ancient water systems: the Gihon-Siloah tunnels and pools, 79km of aqueducts via Solomon's Pools, and the water supply to Herodium.",
               "author": {
                 "@type": "Person",
                 "name": "Avi Klayman"
@@ -79,7 +79,7 @@
                 "The Aqueduct Water System of Jerusalem",
                 "מערכת אמות המים לירושלים"
               ],
-              "dateModified": "2026-12-28"
+              "dateModified": "2026-12-31"
             },
             {
               "@type": "Place",
@@ -167,15 +167,6 @@
             margin: 0;
         }
         
-        .map-container {
-          /* Same fluid side margins as .content-container, so the map lines up with the rest of the page */
-          margin-left: clamp(15px, 6vw, 100px);
-          margin-right: clamp(15px, 6vw, 100px);
-          height: 80vh;
-          border: 5px solid #666;
-          box-sizing: border-box;
-        }
-
         .content-container {
           margin-left: clamp(15px, 6vw, 100px);
           margin-right: clamp(15px, 6vw, 100px);
@@ -189,110 +180,6 @@
         ul[dir="rtl"], ol[dir="rtl"] {
           padding-left: 0;
           padding-right: 20px;
-        }
-
-        .hero {
-          position: relative;
-          width: 100%;
-          background: #008080;
-          color: #ffffff;
-          text-align: center;
-          padding: 60px 20px 0 20px;
-          box-sizing: border-box;
-          overflow: hidden;
-          isolation: isolate;
-        }
-
-        .hero .sheen {
-          position: absolute;
-          inset: 0;
-          z-index: -1;
-          background: linear-gradient(115deg,
-            transparent 0%, transparent 38%,
-            rgba(255,255,255,0.22) 48%, rgba(255,255,255,0.32) 52%, rgba(255,255,255,0.22) 56%,
-            transparent 66%, transparent 100%);
-          background-size: 260% 100%;
-          animation: hero-sheen-move 6s linear 3;
-          animation-fill-mode: forwards;
-        }
-        @keyframes hero-sheen-move {
-          0%   { background-position: 120% 0; }
-          100% { background-position: -120% 0; }
-        }
-        html[lang="he"] .hero .sheen {
-          animation-direction: reverse;
-        }
-
-        .hero .breathe {
-          position: absolute;
-          inset: 0;
-          z-index: -2;
-          background: radial-gradient(ellipse 80% 60% at 50% 0%, #00969a, #007373 65%);
-          animation: hero-breathe 8s ease-in-out 3;
-          animation-fill-mode: forwards;
-        }
-        @keyframes hero-breathe {
-          0%, 100% { opacity: 1; }
-          50%      { opacity: 0.75; }
-        }
-
-        .hero > h1,
-        .hero > .hero-byline,
-        .hero > .hero-date,
-        .hero > .hero-tagline,
-        .hero > .hero-cta {
-          opacity: 0;
-          transform: translateY(14px);
-          animation: hero-rise-in 0.7s ease-out forwards;
-        }
-        .hero > h1            { animation-delay: .05s; }
-        .hero > .hero-byline  { animation-delay: .18s; }
-        .hero > .hero-date    { animation-delay: .28s; }
-        .hero > .hero-tagline { animation-delay: .4s; }
-        .hero > .hero-cta     { animation-delay: .55s; }
-        @keyframes hero-rise-in { to { opacity: 1; transform: translateY(0); } }
-
-        .hero h1 {
-          margin: 0 0 12px 0;
-          font-size: 2.1em;
-          color: #ffffff;
-        }
-
-        .hero .hero-byline {
-          margin: 0 0 4px 0;
-          font-size: 1.5em;
-          font-weight: bold;
-        }
-
-        .hero .hero-date {
-          margin: 0 0 20px 0;
-          font-size: 0.95em;
-          opacity: 0.9;
-        }
-
-        .hero .hero-tagline {
-          max-width: 700px;
-          margin: 0 auto 28px auto;
-          font-size: 1.1em;
-          line-height: 1.5;
-        }
-
-        .hero .hero-cta {
-          display: inline-block;
-          background: #ffffff;
-          color: #008080;
-          font-weight: bold;
-          font-size: 1.2em;
-          padding: 8px 20px;
-          border-radius: 6px;
-          text-decoration: none;
-          margin: 0 6px 40px;
-        }
-
-        .hero svg {
-          display: block;
-          width: 100%;
-          height: 30px;
         }
 
         .cta-arrow {
@@ -309,85 +196,127 @@
           width: 100%;
           height: 100%;
         }
-        .cta-arrow--down {
-          transform: rotate(180deg);
-        }
 
-        @media (max-width: 600px) {
-          .hero { padding-top: 45px; }
-          .hero h1 { font-size: 1.5em; }
-          .hero .hero-byline { font-size: 1.2em; }
-          .hero .hero-tagline { font-size: 1em; }
-          .hero .hero-cta { margin-bottom: 12px; }
-          .hero .hero-cta:last-of-type { margin-bottom: 36px; }
+        .app { display: grid; grid-template-columns: 370px minmax(0, 1fr); height: 100vh; height: 100dvh; min-height: 560px; border-bottom: 1px solid #c5d0d0; }
+        html[lang="he"] .app { direction: rtl; }
+        .panel { display: flex; flex-direction: column; overflow-y: auto; color: #17282b; background: #fff; border-inline-end: 1px solid #c5d0d0; }
+        .panel-head { display: flex; flex-direction: column; gap: 8px; padding: 14px 20px 12px; }
+        .panel-head h1 { margin: 0; font-size: 26px; line-height: 1.15; }
+        .panel-head p { margin: 0; font-size: 14px; line-height: 1.45; color: #4a5c5f; }
+        .panel-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+        .panel-nav a, .panel-nav button { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; box-sizing: border-box; border: 1px solid #c5d0d0; border-radius: 8px; background: #fff; color: #17282b; font: bold 13px 'Trebuchet MS', Arial, sans-serif; text-decoration: none; cursor: pointer; }
+        #lang-toggle { border-color: #0f6f70; color: #0f6f70; }
+        .systems { display: flex; flex-direction: column; border-top: 1px solid #dde4e4; }
+        .system { display: flex; align-items: center; gap: 12px; padding: 9px 20px; border: 0; border-bottom: 1px solid #dde4e4; background: #fff; color: inherit; font-family: 'Trebuchet MS', Arial, sans-serif; text-align: start; cursor: pointer; }
+        .system:hover { background: #f1f6f6; }
+        .system[aria-pressed="true"] { background: #e3f1ef; }
+        .system i { flex: none; width: 6px; height: 36px; border-radius: 3px; background: var(--c); }
+        .system strong { display: block; font-size: 16px; }
+        .system small { display: block; font-size: 13px; color: #4a5c5f; }
+        .panel-foot { margin-top: auto; padding: 12px 20px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: #4a5c5f; }
+        #drop-link { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 8px; background: #0f6f70; color: #fff; font-weight: bold; font-size: 14px; text-decoration: none; }
+        .stage { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+        .map-container { position: relative; flex: 1; min-height: 0; }
+        .card { position: absolute; z-index: 20; left: 12px; bottom: 12px; width: 280px; max-height: calc(100% - 24px); overflow-y: auto; background: #fff; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.25); direction: ltr; }
+        .card[hidden] { display: none; }
+        html[lang="he"] .card { direction: rtl; }
+        .card figure { margin: 0; }
+        .card img { display: block; width: 100%; height: 140px; object-fit: cover; }
+        .card figcaption { padding: 4px 16px 0; font-size: 11px; color: #4a5c5f; }
+        .card-body { padding: 12px 16px 14px; }
+        .card h2 { margin: 0 0 6px; font-size: 17px; }
+        .card p { margin: 0 0 8px; font-size: 13px; line-height: 1.5; }
+        .card a.more { font-size: 13px; font-weight: bold; color: #0f6f70; }
+        .card-close { position: absolute; top: 6px; inset-inline-end: 6px; width: 34px; height: 34px; border: 0; border-radius: 17px; background: #fff; box-shadow: 0 1px 5px rgba(0,0,0,.3); font-size: 20px; cursor: pointer; }
+        .card-body h2 { padding-inline-end: 34px; }
+        h2[id], h3[id] { scroll-margin-top: 12px; }
+        .map-links { display: none; }
+        /* narrow or short screens: title, map, then the systems and card; the page scrolls normally */
+        @media (max-width: 800px), (max-height: 500px) {
+          .app { display: flex; flex-direction: column; height: auto; min-height: 0; }
+          .panel { display: contents; }
+          .panel-head { order: 1; }
+          .panel-head h1 { font-size: 22px; }
+          .panel-head .byline { display: none; }
+          .stage { display: contents; }
+          .map-container { order: 2; flex: none; height: 62vh; height: 62svh; min-height: 300px; border-block: 1px solid #c5d0d0; }
+          .systems { order: 3; flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 10px 12px; border: 0; }
+          .system { gap: 8px; min-height: 44px; padding: 4px 12px; border: 1px solid #c5d0d0; border-radius: 8px; }
+          .system i { width: 10px; height: 10px; border-radius: 5px; }
+          .system strong { font-size: 14px; }
+          .system small { display: none; }
+          .card { order: 4; position: relative; left: auto; bottom: auto; width: auto; max-height: none; margin: 0 12px 12px; border: 1px solid #c5d0d0; box-shadow: none; }
+          .card img { height: 190px; }
+          .panel-foot { order: 5; }
+          .map-links { order: 6; display: flex; padding: 0 20px 12px; }
+          .map-links a { display: flex; align-items: center; min-height: 44px; font-weight: bold; font-size: 14px; color: #0f6f70; }
         }
-        /* phones: the language button scrolls away with the header instead of covering the text */
-        @media (max-width: 600px), (max-height: 450px) {
-          #lang-toggle { position: absolute !important; }
-          .hero { padding-top: 60px; }
-          .map-container { height: 80svh; scroll-margin-top: 60px; }
-          .map-links { display: flex !important; }
-        }
-        /* portrait phones: map uses the full width; the 20% of screen left over is where people swipe past it */
-        @media (max-width: 600px) {
-          .map-container { margin-left: 0; margin-right: 0; border-width: 2px 0; }
-        }
-        .map-links { display: none; gap: 8px; margin-bottom: 8px; }
-        .map-links a {
-          flex: 1; display: flex; align-items: center; justify-content: center;
-          min-height: 44px; padding: 0 8px; box-sizing: border-box; border-radius: 6px;
-          border: 1px solid #008080; color: #008080; background: #fff;
-          font-weight: bold; font-size: 14px; text-align: center; text-decoration: none;
-        }
-        .map-links a:first-child { background: #008080; color: #fff; }
         </style>
 
         
     </head>
    
     <body id="top">
-		<button id="lang-toggle" onclick="toggleLang()" type="button" style="position: fixed; top: 10px; left: 10px; z-index: 1000; background:#eee;border:1px solid #008080;color:#008080;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:1em;">עברית</button>
-		<div class="hero">
-			<div class="breathe" aria-hidden="true"></div>
-			<div class="sheen" aria-hidden="true"></div>
-			<h1><span data-en="The Aqueduct Water System of Jerusalem" data-he="מערכת אמות המים לירושלים">The Aqueduct Water System of Jerusalem</span></h1>
-			<p class="hero-byline"><span data-en="Created by Avi Klayman" data-he="נוצר על ידי אבי קליימן">Created by Avi Klayman</span></p>
-			<p class="hero-date"><span data-en="December 2024 (last update: Dec-2026)" data-he="דצמבר 2024 (עדכון אחרון: דצמבר 2026)">December 2024 (last update: Dec-2026)</span></p>
-			<p class="hero-tagline"><span data-en="Interactive map and research summary of Jerusalem's ancient water systems: the Gihon-Siloah (Silowan) tunnels and pools, dating from about 1800 BC; 82.5km of Hasmonean and Roman aqueducts that brought water to the city through Solomon's Pools; and the water supply to Herod's palace-fortress of Herodium. Mapped with geographical coordinates (EPSG:4326)." data-he="מפה אינטראקטיבית וסיכום מחקר של מערכות המים הקדומות של ירושלים: מנהרות ובריכות גיחון-השילוח, שראשיתן בערך ב-1800 לפנה״ס; 82.5 ק״מ של אמות מים מהתקופות החשמונאית והרומית שהובילו מים לעיר דרך בריכות שלמה; ואספקת המים לארמון-המבצר של הורדוס בהרודיון. ממופה בקואורדינטות גיאוגרפיות (EPSG:4326).">Interactive map and research summary of Jerusalem's ancient water systems: the Gihon-Siloah (Silowan) tunnels and pools, dating from about 1800 BC; 82.5km of Hasmonean and Roman aqueducts that brought water to the city through Solomon's Pools; and the water supply to Herod's palace-fortress of Herodium. Mapped with geographical coordinates (EPSG:4326).</span></p>
-			<a href="#mapview" class="hero-cta"><span data-en-html='<span class="cta-arrow cta-arrow--down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>Jump straight to the map' data-he-html='<span class="cta-arrow cta-arrow--down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>קפצו ישר למפה'><span class="cta-arrow cta-arrow--down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>Jump straight to the map</span></a>
-			<a href="drop.html" target="_blank" rel="noopener" class="hero-cta"><span data-en="&#9654; 3D water drop journey" data-he="&#9654; תלת-ממד: מסע טיפת המים">&#9654; 3D water drop journey</span></a>
-			<svg viewBox="0 0 700 30" preserveAspectRatio="none" aria-hidden="true">
-				<path d="M0,15 Q17.5,0 35,15 T70,15 T105,15 T140,15 T175,15 T210,15 T245,15 T280,15 T315,15 T350,15 T385,15 T420,15 T455,15 T490,15 T525,15 T560,15 T595,15 T630,15 T665,15 T700,15" fill="none" stroke="#009688" stroke-width="4"/>
-				<path d="M0,20 Q17.5,8 35,20 T70,20 T105,20 T140,20 T175,20 T210,20 T245,20 T280,20 T315,20 T350,20 T385,20 T420,20 T455,20 T490,20 T525,20 T560,20 T595,20 T630,20 T665,20 T700,20" fill="none" stroke="#ab47bc" stroke-width="4"/>
-				<path d="M0,25 Q17.5,16 35,25 T70,25 T105,25 T140,25 T175,25 T210,25 T245,25 T280,25 T315,25 T350,25 T385,25 T420,25 T455,25 T490,25 T525,25 T560,25 T595,25 T630,25 T665,25 T700,25" fill="none" stroke="#42a5f5" stroke-width="4"/>
-			</svg>
+		<div class="app">
+		<div class="panel">
+			<div class="panel-head">
+				<h1><span data-en="Water Routes to Jerusalem" data-he="מסלולי המים לירושלים">Water Routes to Jerusalem</span></h1>
+				<p><span data-en="Springs, tunnels and aqueducts of Jerusalem and Herodium" data-he="מעיינות, נקבות ואמות מים של ירושלים והרודיון">Springs, tunnels and aqueducts of Jerusalem and Herodium</span></p>
+				<p class="byline"><span data-en="Created by Avi Klayman" data-he="נוצר על ידי אבי קליימן">Created by Avi Klayman</span> · <a href="mailto:avi@meteor.co.il">avi@meteor.co.il</a></p>
+				<nav class="panel-nav">
+					<a href="#story"><span data-en="The story" data-he="הסיפור">The story</span></a>
+					<a href="#bibliography"><span data-en="38 sources" data-he="38 מקורות">38 sources</span></a>
+					<button id="lang-toggle" onclick="toggleLang()" type="button">עברית</button>
+				</nav>
+			</div>
+			<div class="systems">
+				<button type="button" class="system" data-system="gihon" aria-pressed="false" style="--c:#e8b400"><i aria-hidden="true"></i><span><strong data-en="Gihon Spring and Silowan" data-he="מעיין הגיחון והשילוח">Gihon Spring and Silowan</strong><small data-en="From about 1800 BC · Hezekiah Tunnel" data-he="מסביבות 1800 לפנה״ס · נקבת חזקיהו">From about 1800 BC · Hezekiah Tunnel</small></span></button>
+				<button type="button" class="system" data-system="feeders" aria-pressed="false" style="--c:#009688"><i aria-hidden="true"></i><span><strong data-en="Southern feeder channels" data-he="תעלות הזנה דרומיות">Southern feeder channels</strong><small data-en="Arrub 41,308 m · Biyar 5,012 m" data-he="ערוב 41,308 מ׳ · ביאר 5,012 מ׳">Arrub 41,308 m · Biyar 5,012 m</small></span></button>
+				<button type="button" class="system" data-system="lower" aria-pressed="false" style="--c:#d32f2f"><i aria-hidden="true"></i><span><strong data-en="Lower aqueduct" data-he="אמת המים התחתונה">Lower aqueduct</strong><small data-en="21,447 m · to the Temple Mount" data-he="21,447 מ׳ · אל הר הבית">21,447 m · to the Temple Mount</small></span></button>
+				<button type="button" class="system" data-system="upper" aria-pressed="false" style="--c:#42a5f5"><i aria-hidden="true"></i><span><strong data-en="Upper aqueduct" data-he="אמת המים העליונה">Upper aqueduct</strong><small data-en="11,424 m traced · date disputed" data-he="11,424 מ׳ שאותרו · התאריך שנוי במחלוקת">11,424 m traced · date disputed</small></span></button>
+				<button type="button" class="system" data-system="herodium" aria-pressed="false" style="--c:#e6007e"><i aria-hidden="true"></i><span><strong data-en="Water to Herodium" data-he="המים להרודיון">Water to Herodium</strong><small data-en="Reconstructed route · approximate" data-he="תוואי משוחזר · מקורב">Reconstructed route · approximate</small></span></button>
+			</div>
+			<div class="panel-foot">
+				<a id="drop-link" href="drop.html" target="_blank" rel="noopener">&#9654;&nbsp;<span data-en="3D: follow a water drop to Jerusalem" data-he="תלת-ממד: מסע של טיפת מים לירושלים">3D: follow a water drop to Jerusalem</span></a>
+				<span><span data-en="December 2024 (last update: Dec-2026)" data-he="דצמבר 2024 (עדכון אחרון: דצמבר 2026)">December 2024 (last update: Dec-2026)</span></span>
+			</div>
 		</div>
+		<div class="stage">
+			<div class="map-container" id="mapview">
+				<div id="map-loading" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #f2f2f2; color: #666;"><span data-en="Loading map…" data-he="המפה נטענת…">Loading map…</span></div>
+				<iframe id="map-frame" title="Interactive map of Jerusalem's and Herodium's ancient water systems" style="position: relative; z-index: 10; display: block; height: 100%; width: 100%; border: 0;" src="Aqueduct.html"></iframe>
+			</div>
+			<aside class="card" id="card" aria-live="polite" hidden></aside>
+		</div>
+		<div class="map-links"><a href="Aqueduct.html"><span data-en="Full screen map" data-he="מפה במסך מלא">Full screen map</span></a></div>
+	</div>
 		<div class="content-container">
 		<p style="text-align: center;"><span style="color: #008080;"><a style="color: #008080;" href="mailto:avi@meteor.co.il">avi@meteor.co.il</a></span></p>
 		<p  style="text-align: center;"><span data-en="This webpage summarizes numerous research findings and documents regarding the precise paths, tunnels and locations" data-he="דף זה מסכם ממצאי מחקר ומסמכים רבים בנוגע למסלולים, מנהרות ומיקומים המדויקים">This webpage summarizes numerous research findings and documents regarding the precise paths, tunnels and locations</span></p>
 		<p  style="text-align: center;"><span data-en="Any feedback, corrections or suggestions are welcomed" data-he="כל משוב, תיקון או הצעה יתקבלו בברכה">  Any feedback, corrections or suggestions are welcomed</span></p>
+		<p id="story"><span data-en="Interactive map and research summary of Jerusalem's ancient water systems: the Gihon-Siloah (Silowan) tunnels and pools, dating from about 1800 BC; 79km of Hasmonean and Roman aqueducts that brought water to the city through Solomon's Pools; and the water supply to Herod's palace-fortress of Herodium. Mapped with geographical coordinates (EPSG:4326)." data-he="מפה אינטראקטיבית וסיכום מחקר של מערכות המים הקדומות של ירושלים: מנהרות ובריכות גיחון-השילוח, שראשיתן בערך ב-1800 לפנה״ס; 79 ק״מ של אמות מים מהתקופות החשמונאית והרומית שהובילו מים לעיר דרך בריכות שלמה; ואספקת המים לארמון-המבצר של הורדוס בהרודיון. ממופה בקואורדינטות גיאוגרפיות (EPSG:4326).">Interactive map and research summary of Jerusalem's ancient water systems: the Gihon-Siloah (Silowan) tunnels and pools, dating from about 1800 BC; 79km of Hasmonean and Roman aqueducts that brought water to the city through Solomon's Pools; and the water supply to Herod's palace-fortress of Herodium. Mapped with geographical coordinates (EPSG:4326).</span></p>
 		<h2><span data-en="Brief explanation" data-he="הסבר קצר">Brief explanation</span></h2>
 		<p><span data-en="This water system of the Hasmonean and Roman periods, constructed between mid 2nd century BC to the 1st century AD, relied solely on gravity. At its heart are three large reservoirs known as Solomon's Pools, located southwest of Bethlehem and north of Efrat. The traced channels add up to about 79 kilometers." data-he="מערכת מים זו מהתקופות החשמונאית והרומית, שנבנתה בין אמצע המאה ה-2 לפנה״ס למאה ה-1 לספירה, פעלה אך ורק בכוח הכבידה. במרכזה שלוש בריכות גדולות המכונות בריכות שלמה, הממוקמות מדרום-מערב לבית לחם ומצפון לאפרת. אורך התעלות שאותרו הוא כ-79 ק״מ.">This water system of the Hasmonean and Roman periods, constructed between mid 2nd century BC to the 1st century AD, relied solely on gravity. At its heart are three large reservoirs known as Solomon's Pools, located southwest of Bethlehem and north of Efrat. The traced channels add up to about 79 kilometers.</span></p>
 		<p> </p>
-		<h3><span data-en="Southern feeder channels" data-he="תעלות הזנה דרומיות">Southern feeder channels</span></h3>
+		<h3 id="about-feeders"><span data-en="Southern feeder channels" data-he="תעלות הזנה דרומיות">Southern feeder channels</span></h3>
 		<p><span data-en="These pools were fed from the south by two main channels, each sourcing water from several springs (white dots with a blue ring):" data-he="בריכות אלה הוזנו מדרום על ידי שתי תעלות עיקריות, שכל אחת שאבה מים ממספר מעיינות (נקודות לבנות עם טבעת כחולה):">These pools were fed from the south by two main channels, each sourcing water from several springs (white dots with a blue ring):</span></p>
 		<ul>
 		<li data-en-html='The Arrub aqueduct (<span style="color: #009688;"><strong>green 41,308m</strong></span>) - It begins at the Arrub pool and includes three tunnels.' data-he-html='אמת ערוב (<span style="color: #009688;"><strong>ירוק, 41,308 מ׳</strong></span>) - מתחילה בבריכת ערוב וכוללת שלוש מנהרות.'>The Arrub aqueduct (<span style="color: #009688;"><strong>green 41,308m</strong></span>) - It begins at the Arrub pool and includes three tunnels.</li>
 		<li data-en-html='The Biyar tunnel (<span style="color: #ab47bc;"><strong>purple 5,012m</strong></span>) - It starts at Ein-Biyar with a long tunnel before passing through the Dahr-Baku tunnel.' data-he-html='אמת ביאר (<span style="color: #ab47bc;"><strong>סגול, 5,012 מ׳</strong></span>) - מתחילה בעין ביאר במנהרה ארוכה, ולאחר מכן עוברת דרך מנהרת דהר-באכו.'>The Biyar tunnel (<span style="color: #ab47bc;"><strong>purple 5,012m</strong></span>) - It starts at Ein-Biyar with a long tunnel before passing through the Dahr-Baku tunnel.</li>
 		</ul>
 		<p> </p>
-		<h3><span data-en="Solomon's Pools" data-he="בריכות שלמה">Solomon's Pools</span></h3>
+		<h3 id="about-pools"><span data-en="Solomon's Pools" data-he="בריכות שלמה">Solomon's Pools</span></h3>
 		<p><span data-en="Solomon's Pools themselves are three large rectangular reservoirs cut into the bedrock about 5km southwest of Bethlehem. A 2018 archaeological survey of the Lower Pool (the largest of the three, roughly 179m long and up to 23m deep) found that it was originally quarried directly out of the limestone bedrock, with terraces and staircases cut into its interior walls. The architecture, together with the earliest hydraulic plaster found inside, points to a Roman-period origin for the pool." data-he="בריכות שלמה עצמן הן שלוש בריכות מלבניות גדולות החצובות בסלע, כ-5 ק״מ מדרום-מערב לבית לחם. סקר ארכיאולוגי משנת 2018 של הבריכה התחתונה (הגדולה מבין השלוש, כ-179 מ׳ אורך ועד 23 מ׳ עומק) מצא כי הבריכה נחצבה במקורה ישירות בסלע הגיר, עם מדרגות וטרסות חצובות בדפנותיה הפנימיות. הממצאים האדריכליים, יחד עם שכבת הטיח ההידראולי המוקדמת ביותר שנמצאה בתוכה, מצביעים על מקור מהתקופה הרומית לבריכה.">Solomon's Pools themselves are three large rectangular reservoirs cut into the bedrock about 5km southwest of Bethlehem. A 2018 archaeological survey of the Lower Pool (the largest of the three, roughly 179m long and up to 23m deep) found that it was originally quarried directly out of the limestone bedrock, with terraces and staircases cut into its interior walls. The architecture, together with the earliest hydraulic plaster found inside, points to a Roman-period origin for the pool.</span></p>
 		<p><span data-en="The pools were repaired and enlarged several times over the centuries, most likely including a major Mamluk-era renovation around 1483 CE and a further refurbishment under the Ottoman Sultan Suleiman. Their last significant active use was under the British Mandate: between 1923 and 1935 they were fitted with a pumping and filtration facility and fully replastered to supply Jerusalem, until a flash flood in 1932 breached the walls. By 1938 the water was no longer used for drinking, and by 1940 the site had become a popular local bathing spot instead." data-he="הבריכות תוקנו והורחבו מספר פעמים במהלך הדורות, ובהם ככל הנראה שיפוץ ממלוכי משמעותי סביב שנת 1483 לספירה, ושיפוץ נוסף בתקופת הסולטאן העות׳מאני סולימאן. השימוש הפעיל המשמעותי האחרון שלהן היה בתקופת המנדט הבריטי: בין 1923 ל-1935 הותקן בבריכות מתקן שאיבה וסינון וכל הבריכה טויחה מחדש כדי לספק מים לירושלים, עד ששיטפון פתאומי בשנת 1932 גרם לפרצות בקירות. עד 1938 המים כבר לא שימשו לשתייה, ועד 1940 הפך האתר ליעד רחצה מקומי פופולרי.">The pools were repaired and enlarged several times over the centuries, most likely including a major Mamluk-era renovation around 1483 CE and a further refurbishment under the Ottoman Sultan Suleiman. Their last significant active use was under the British Mandate: between 1923 and 1935 they were fitted with a pumping and filtration facility and fully replastered to supply Jerusalem, until a flash flood in 1932 breached the walls. By 1938 the water was no longer used for drinking, and by 1940 the site had become a popular local bathing spot instead.</span></p>
 		<p> </p>
-		<h3><span data-en="Aqueducts to Jerusalem" data-he="אמות המים לירושלים">Aqueducts to Jerusalem</span></h3>
+		<h3 id="about-aqueducts"><span data-en="Aqueducts to Jerusalem" data-he="אמות המים לירושלים">Aqueducts to Jerusalem</span></h3>
 		<p><span data-en="From Solomon's Pools, two aqueducts carried water to Jerusalem:" data-he="מבריכות שלמה, שתי אמות מים הובילו מים לירושלים:">From Solomon's Pools, two aqueducts carried water to Jerusalem:</span></p>
 		<ul>
 		<li data-en-html='The lower aqueduct (<span style="color: #d32f2f;"><strong>red 21,447m</strong></span>). A longer route passes through two tunnels before reaching the Temple Mount. <br />It was probably first built by the Hasmoneans and was in use in the Second Temple period. It was apparently abandoned after AD 70 and rebuilt in the Byzantine period, around the 5th century. After repairs in the Early Islamic, Mamluk and Ottoman periods, it served on and off until roughly 100 years ago (Amit and Gibson 2014).' data-he-html='אמת המים התחתונה (<span style="color: #d32f2f;"><strong>אדום, 21,447 מ׳</strong></span>). מסלול ארוך יותר העובר דרך שתי מנהרות לפני שהגיע להר הבית. <br />ככל הנראה נבנתה לראשונה בידי החשמונאים, והייתה בשימוש בימי הבית השני. נראה שניטשה לאחר שנת 70 לספירה ונבנתה מחדש בתקופה הביזנטית, סביב המאה ה-5. לאחר תיקונים בתקופה המוסלמית הקדומה, הממלוכית והעות׳מאנית, פעלה לסירוגין עד לפני כ-100 שנה (עמית וגיבסון 2014).'>The lower aqueduct (<span style="color: #d32f2f;"><strong>red 21,447m</strong></span>). A longer route passes through two tunnels before reaching the Temple Mount. <br />It was probably first built by the Hasmoneans and was in use in the Second Temple period. It was apparently abandoned after AD 70 and rebuilt in the Byzantine period, around the 5th century. After repairs in the Early Islamic, Mamluk and Ottoman periods, it served on and off until roughly 100 years ago (Amit and Gibson 2014).</li>
 		<li data-en-html='The upper aqueduct (<span style="color: #42a5f5;"><strong>blue, 11,424m traced</strong></span>). Positioned about 30 meters higher than the lower aqueduct. <br />West of Bethlehem, it employed an inverted-siphon made of stone, beside the remains of an ancient bridge on 15 support pillars. <br />Its date is disputed: Amit and Gibson (2014) attribute it to Herod, about 25 BC; Billig dates it to the 40s AD at the earliest, from a coin of Agrippa I found in its foundation; Mazar dated it to the 2nd century AD, from Tenth Legion inscriptions on the siphon stones. <br />Its exact path into northern Jerusalem remains uncertain, so two possible routes are shown in <span style="color: #8f67d5;"><strong>purple</strong></span> with bridge or inverted-siphon options.  <br />It had stopped working by about AD 400, as a coin of Arcadius found in the channel shows (Billig 2012). Mazar estimated its full length at about 13 km. <br />The channel from Mamilla Pool to Hezekiah’s Pool is shown dashed: <a href="pdfs/2020 Gurevitz - The Enigma of high level.pdf" target="_blank" rel="noopener">Gurevich (2020)</a> argues that it and the pool are Byzantine and never part of this aqueduct, while Amit and Gibson (2014) see it as its last stretch.' data-he-html='אמת המים העליונה (<span style="color: #42a5f5;"><strong>כחול, 11,424 מ׳ שאותרו</strong></span>). ממוקמת כ-30 מטר גבוה יותר מאמת המים התחתונה. <br />ממערב לבית לחם נעשה בה שימוש בסיפון הפוך העשוי אבן, ולצידו שרידי גשר קדום יותר על 15 עמודי תמיכה. <br />תאריך בנייתה שנוי במחלוקת: עמית וגיבסון (2014) מייחסים אותה להורדוס, סביב 25 לפנה״ס; ביליג מתארך אותה לכל המוקדם לשנות ה-40 לספירה, לפי מטבע של אגריפס הראשון שנמצא ביסודה; מזר תיארך אותה למאה ה-2 לספירה, לפי כתובות הלגיון העשירי על אבני הסיפון. <br />מסלולה המדויק אל תוך צפון ירושלים אינו ודאי, ולכן מוצגים שני מסלולים אפשריים ב<span style="color: #8f67d5;"><strong>סגול</strong></span>, עם אפשרויות של גשר או סיפון הפוך. <br />עד שנת 400 לספירה לערך יצאה משימוש, כפי שמעיד מטבע של ארקדיוס שנמצא בתעלה (ביליג 2012). מזר העריך את אורכה המלא בכ-13 ק״מ. <br />התעלה מבריכת ממילא לבריכת חזקיהו מסומנת בקו מקווקו: <a href="pdfs/2020 Gurevitz - The Enigma of high level.pdf" target="_blank" rel="noopener">גורביץ׳ (2020)</a> טוען שהיא והבריכה ביזנטיות ומעולם לא היו חלק מאמה זו, ואילו עמית וגיבסון (2014) רואים בה את קטעה האחרון.'>The upper aqueduct (<span style="color: #42a5f5;"><strong>blue, 11,424m traced</strong></span>). Positioned about 30 meters higher than the lower aqueduct. <br />West of Bethlehem, it employed an inverted-siphon made of stone, beside the remains of an ancient bridge on 15 support pillars. <br />Its date is disputed: Amit and Gibson (2014) attribute it to Herod, about 25 BC; Billig dates it to the 40s AD at the earliest, from a coin of Agrippa I found in its foundation; Mazar dated it to the 2nd century AD, from Tenth Legion inscriptions on the siphon stones. <br />Its exact path into northern Jerusalem remains uncertain, so two possible routes are shown in <span style="color: #8f67d5;"><strong>purple</strong></span> with bridge or inverted-siphon options.  <br />It had stopped working by about AD 400, as a coin of Arcadius found in the channel shows (Billig 2012). Mazar estimated its full length at about 13 km. <br />The channel from Mamilla Pool to Hezekiah’s Pool is shown dashed: <a href="pdfs/2020 Gurevitz - The Enigma of high level.pdf" target="_blank" rel="noopener">Gurevich (2020)</a> argues that it and the pool are Byzantine and never part of this aqueduct, while Amit and Gibson (2014) see it as its last stretch.</li>
 		</ul>
 		<p> </p>
-		<h3><span data-en="Water supply to Herodium" data-he="אספקת המים להרודיון">Water supply to Herodium</span></h3>
+		<h3 id="about-herodium"><span data-en="Water supply to Herodium" data-he="אספקת המים להרודיון">Water supply to Herodium</span></h3>
 		<p><span data-en="Herod’s palace-fortress of Herodium, southeast of Bethlehem, had its own water supply, separate from the aqueducts to Jerusalem. The historian Josephus writes that water was brought to it from a distance at great expense (Antiquities 15.323–325; War 1.420)." data-he="לארמון-המבצר של הורדוס בהרודיון, מדרום-מזרח לבית לחם, הייתה אספקת מים משלו, נפרדת מאמות המים לירושלים. ההיסטוריון יוסף בן מתתיהו כותב שהמים הובאו אליו ממרחק ובהוצאה גדולה (קדמוניות היהודים טו, 323–325; מלחמת היהודים א, 420).">Herod’s palace-fortress of Herodium, southeast of Bethlehem, had its own water supply, separate from the aqueducts to Jerusalem. The historian Josephus writes that water was brought to it from a distance at great expense (Antiquities 15.323–325; War 1.420).</span></p>
 		<p><span data-en-html='Many earlier surveyors took the Artas spring to be the source. <a href="https://www.jstor.org/stable/f7e80d18-f454-3a4e-b9d7-dc00c59d7019" target="_blank" rel="noopener">David Amit (1994)</a> showed that the spring lies too low to feed the aqueduct, and concluded that it started at the lower Solomon’s Pool. From Artas it ran another 8 to 9 km to the great pool of Lower Herodium.' data-he-html='רבים מהחוקרים הקודמים סברו שמקור המים הוא עין ארטס. <a href="https://www.jstor.org/stable/f7e80d18-f454-3a4e-b9d7-dc00c59d7019" target="_blank" rel="noopener">דוד עמית (1994)</a> הראה שהמעיין נמוך מכדי להזין את האמה, והסיק שהיא התחילה בבריכת שלמה התחתונה. מארטס היא נמשכה עוד כ-8 עד 9 ק״מ עד לבריכה הגדולה בהרודיון התחתית.'>Many earlier surveyors took the Artas spring to be the source. <a href="https://www.jstor.org/stable/f7e80d18-f454-3a4e-b9d7-dc00c59d7019" target="_blank" rel="noopener">David Amit (1994)</a> showed that the spring lies too low to feed the aqueduct, and concluded that it started at the lower Solomon’s Pool. From Artas it ran another 8 to 9 km to the great pool of Lower Herodium.</span></p>
 		<ul>
@@ -396,7 +325,7 @@
 		</ul>
 		<p><span data-en="In the hill itself, cisterns collected rainwater, and water was also carried up from the lower pool. The routes on the map start from the map in Amit’s article and were then fitted to the terrain, so that the level drops in the direction of flow. They are a reconstruction, not a survey, and can be off by a couple of hundred metres." data-he="בהר עצמו נאגרו מי גשמים בבורות, ומים אף נישאו אליו מהבריכה התחתונה. התוואים במפה מבוססים על המפה שבמאמרו של עמית, והותאמו לפני השטח כך שהמפלס יורד בכיוון הזרימה. זהו שחזור ולא מדידה, והסטייה עשויה להגיע לכמאתיים מטר.">In the hill itself, cisterns collected rainwater, and water was also carried up from the lower pool. The routes on the map start from the map in Amit’s article and were then fitted to the terrain, so that the level drops in the direction of flow. They are a reconstruction, not a survey, and can be off by a couple of hundred metres.</span></p>
 		<p> </p>
-		<h3><span data-en="Gihon-Siloah system" data-he="מערכת גיחון-השילוח">Gihon-Siloah system</span></h3>
+		<h3 id="about-gihon"><span data-en="Gihon-Siloah system" data-he="מערכת גיחון-השילוח">Gihon-Siloah system</span></h3>
 		<p><span data-en="The Gihon-Siloah (Silowan) system is added to the map south of the Temple Mount. Its first channels date to the Canaanite period, about 1800 BC, and Hezekiah's Tunnel was cut between 722 and 701 BC. Zoom in on the Gihon Spring to see the tunnels, Warren's Shaft, the pools and the fortifications, each with its name and date." data-he="מערכת גיחון-השילוח נוספה למפה מדרום להר הבית. התעלות הראשונות שלה הן מהתקופה הכנענית, בערך 1800 לפנה״ס, ונקבת חזקיהו נחצבה בין 722 ל-701 לפנה״ס. התקרבו במפה אל מעיין הגיחון כדי לראות את המנהרות, פיר וורן, הבריכות והביצורים, כל אחד עם שמו ותאריכו.">The Gihon-Siloah (Silowan) system is added to the map south of the Temple Mount. Its first channels date to the Canaanite period, about 1800 BC, and Hezekiah's Tunnel was cut between 722 and 701 BC. Zoom in on the Gihon Spring to see the tunnels, Warren's Shaft, the pools and the fortifications, each with its name and date.</span></p>
 		<p><span data-en="Tunnel paths, names and dates of this system: Todd Fink, HolyLandSite, " data-he="תוואי המנהרות, השמות והתאריכים של מערכת זו: Todd Fink, HolyLandSite, ">Tunnel paths, names and dates of this system: Todd Fink, HolyLandSite, </span><a href="https://www.youtube.com/watch?v=19rGkDXx2QA" target="_blank" rel="noopener">YouTube (2026)</a>.</p>
 		<p> </p>
@@ -426,20 +355,6 @@
 			<span style="display: inline-flex; align-items: center; gap: 6px;"><span style="display:inline-block;width:14px;height:14px;background:#8d4a00;border-radius:2px;"></span><span data-en="Artas spring channel" data-he="תעלת עין ארטס">Artas spring channel</span></span>
 		</div>
 
-        <div class="content-container map-links">
-            <a href="Aqueduct.html"><span data-en="Full screen map" data-he="מפה במסך מלא">Full screen map</span></a>
-            <a href="#bibliography"><span data-en="Skip to Bibliography" data-he="דילוג לביבליוגרפיה">Skip to Bibliography</span></a>
-        </div>
-        <div class="content-container" style="text-align: center; margin-bottom: 10px;">
-            <a id="drop-link" href="drop.html" target="_blank" rel="noopener" style="display: inline-block; background: #008080; color: #fff; padding: 10px 20px; border-radius: 8px; font-weight: bold; text-decoration: none;">&#9654; <span data-en="3D: follow a water drop to Jerusalem" data-he="תלת-ממד: מסע של טיפת מים לירושלים">3D: follow a water drop to Jerusalem</span></a>
-        </div>
-        <div class="map-container" id="mapview" style="position: relative;">
-            <div id="map-loading" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #f2f2f2; font-family: Arial, sans-serif; color: #666; font-size: 1.1em;">
-                <span data-en="Loading map…" data-he="טוען מפה…">Loading map…</span>
-            </div>
-            <iframe title="Interactive map of Jerusalem's and Herodium's ancient water systems" frameborder = "0"; style = "position: relative; z-index: 10; height: 100%; width: 100%; border: 0;" src = "Aqueduct.html" loading="lazy" onload="var el=document.getElementById('map-loading'); if(el){el.style.display='none';}">
-            </iframe>
-        </div>
         <div class="content-container">
         
     	<section id="instructions-bibliography" style="margin-top: 1 rem; border-top: 1px solid #ccc;">
@@ -748,16 +663,10 @@
              var btn = document.getElementById('lang-toggle');
              if (btn) {
                  btn.textContent = lang === 'he' ? 'English' : 'עברית';
-                 if (lang === 'he') {
-                     btn.style.right = '10px';
-                     btn.style.left = 'auto';
-                 } else {
-                     btn.style.left = '10px';
-                     btn.style.right = 'auto';
-                 }
              }
              try { localStorage.setItem('siteLang', lang); } catch (e) {}
              window.__siteLang = lang;
+             if (window.renderCard) { window.renderCard(); }
          }
          window.toggleLang = function () {
              applyLang(window.__siteLang === 'he' ? 'en' : 'he');
@@ -765,6 +674,73 @@
          var saved = 'he';
          try { saved = localStorage.getItem('siteLang') || 'he'; } catch (e) {}
          applyLang(saved);
+     })();
+     </script>
+     <script>
+     (function () {
+         var hez = '<a href="https://commons.wikimedia.org/wiki/File:Hezekiah%27s_Tunnel_enlightened.jpg" target="_blank" rel="noopener">Davidbena, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>';
+         var cards = {
+             gihon: { more: 'about-gihon', img: 'images/hezekiah-tunnel.jpg',
+                 alt: ["Water running through Hezekiah's Tunnel", 'מים זורמים בנקבת חזקיהו'], credit: ['Photo: ' + hez, 'צילום: ' + hez],
+                 title: ['Gihon Spring and Silowan', 'מעיין הגיחון והשילוח'],
+                 text: ["The first channels date to about 1800 BC. Hezekiah's Tunnel, 533 m, was cut between 722 and 701 BC and carries water from the Gihon Spring to the Siloam Pool.",
+                     'התעלות הראשונות מתוארכות לסביבות 1800 לפנה״ס. נקבת חזקיהו, באורך 533 מ׳, נחצבה בין 722 ל-701 לפנה״ס ומובילה מים ממעיין הגיחון לבריכת השילוח.'] },
+             feeders: { more: 'about-feeders', img: 'images/Solomon-Pools-Efrat.jpg',
+                 alt: ["Solomon's Pools from the air", 'בריכות שלמה מהאוויר'], credit: ['Photo: courtesy Efrat Municipality', 'צילום: באדיבות עיריית אפרת'],
+                 title: ['Southern feeder channels', 'תעלות הזנה דרומיות'],
+                 text: ["The Arrub aqueduct (41,308 m) and the Biyar tunnel (5,012 m) brought spring water from the south to Solomon's Pools.",
+                     'אמת ערוב (41,308 מ׳) ואמת ביאר (5,012 מ׳) הובילו מי מעיינות מדרום אל בריכות שלמה.'] },
+             lower: { more: 'about-aqueducts', title: ['Lower aqueduct', 'אמת המים התחתונה'],
+                 text: ["21,447 m, from Solomon's Pools to the Temple Mount. Probably first built by the Hasmoneans, it served on and off until about 100 years ago.",
+                     '21,447 מ׳, מבריכות שלמה אל הר הבית. ככל הנראה נבנתה לראשונה בידי החשמונאים, ופעלה לסירוגין עד לפני כ-100 שנה.'] },
+             upper: { more: 'about-aqueducts', title: ['Upper aqueduct', 'אמת המים העליונה'],
+                 text: ['11,424 m traced, about 30 m higher than the lower aqueduct, with a stone inverted siphon. Its date is disputed, and its route into northern Jerusalem is uncertain.',
+                     '11,424 מ׳ שאותרו, כ-30 מ׳ גבוה מאמת המים התחתונה, עם סיפון הפוך מאבן. תאריכה שנוי במחלוקת, ותוואי הכניסה לצפון ירושלים אינו ודאי.'] },
+             herodium: { more: 'about-herodium', title: ['Water to Herodium', 'המים להרודיון'],
+                 text: ["From Solomon's Pools to the great pool of Lower Herodium. The route is a reconstruction and can be off by a couple of hundred metres.",
+                     'מבריכות שלמה אל הבריכה הגדולה בהרודיון התחתון. התוואי משוחזר ועלול לסטות בכמאתיים מטרים.'] }
+         };
+         var card = document.getElementById('card');
+         var frame = document.getElementById('map-frame');
+         var buttons = document.querySelectorAll('.system');
+         var narrow = window.matchMedia('(max-width: 800px), (max-height: 500px)');
+         var current = null, ready = false;
+
+         window.renderCard = function () {
+             if (!current) { return; }
+             var c = cards[current], i = window.__siteLang === 'he' ? 1 : 0;
+             card.innerHTML = '<button type="button" class="card-close" aria-label="' + ['Close', 'סגירה'][i] + '">×</button>' +
+                 (c.img ? '<figure><img src="' + c.img + '" alt="' + c.alt[i] + '"><figcaption>' + c.credit[i] + '</figcaption></figure>' : '') +
+                 '<div class="card-body"><h2>' + c.title[i] + '</h2><p>' + c.text[i] + '</p><a class="more" href="#' + c.more + '">' + ['Read more', 'להמשך קריאה'][i] + '</a></div>';
+             card.querySelector('.card-close').onclick = function () { select(null); };
+         };
+         // same-origin call into Aqueduct.html; leaves room for the card when it floats over the map
+         function zoom() {
+             if (!ready || !current || !frame.contentWindow.showSystem) { return; }
+             var room = !narrow.matches && frame.clientWidth > 700 ? card.offsetWidth + 24 : 0;
+             frame.contentWindow.showSystem(current, room);
+         }
+         function select(name) {
+             current = name;
+             buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.system === name)); });
+             card.hidden = !name;
+             window.renderCard();
+             zoom();
+         }
+         function loaded() {
+             ready = true;
+             var el = document.getElementById('map-loading');
+             if (el) { el.style.display = 'none'; }
+             zoom();
+         }
+         buttons.forEach(function (b) {
+             b.addEventListener('click', function () {
+                 select(b.dataset.system);
+                 if (narrow.matches) { document.getElementById('mapview').scrollIntoView({ behavior: 'smooth' }); }
+             });
+         });
+         frame.addEventListener('load', loaded);
+         if (frame.contentDocument && frame.contentDocument.readyState === 'complete' && frame.contentWindow.showSystem) { loaded(); }
      })();
      </script>
      </body>

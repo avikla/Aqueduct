@@ -52,6 +52,14 @@ deployed as a static site via GitHub Pages with a custom domain.
   Pages / SEO requirements. These must stay at the repo root to function.
 
 ## Conventions
+- **First screen (2026-12-31):** `.app` in index.html is a side panel plus
+  the map (title, map, then buttons on narrow screens). The five system
+  buttons call `window.showSystem(name, leftRoom)` inside `Aqueduct.html`
+  (**re-apply after QGIS re-export**, after `lay.addTo(map)`; update its layer
+  list if a layer is renamed). Keep its `setTimeout`: called straight from the
+  parent page, `L.Hash` loads index.html inside the map frame. Card texts are
+  in the script at the bottom of index.html; keep their numbers in step with
+  the story text.
 - The site is a single HTML page (index.html) plus one embedded map page
   (Aqueduct.html) — no build step, no framework, no bundler.
 - Translatable wrapper text uses paired `data-en`/`data-he` (or
@@ -182,10 +190,8 @@ deployed as a static site via GitHub Pages with a custom domain.
   function-local variable, which breaks `js/labels.js` (it references a
   bare, unscoped `map`) — the fix is one extra line right after `var map =
   L.map(...)`: `window.map = map;`. Don't drop that line if re-applying
-  this patch by hand. `index.html`'s map `<iframe>` also has
-  `loading="lazy"` (the `.map-container` div already reserves `height:
-  80vh` with a "Loading map…" placeholder, so this causes no layout
-  shift). `js/leaflet-measure.js` was replaced with a `terser`-minified
+  this patch by hand. `index.html`'s map `<iframe>` has
+  no `loading="lazy"` (since 2026-12-31 the map is on the first screen). `js/leaflet-measure.js` was replaced with a `terser`-minified
   build of the same code (237KB → 106KB) — no version/behavior change,
   just re-minify from source if re-vendoring it.
 - The Bibliography (`<ol>` inside the collapsible `<details>` in index.html)
