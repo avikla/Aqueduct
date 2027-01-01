@@ -206,6 +206,10 @@ deployed as a static site via GitHub Pages with a custom domain.
   adding a new source: pick the correct chronological slot, and decide
   whether it needs a PDF (add to `pdfs/`) or is citation-only.
 
+- **Shareable language links:** `?lang=en` / `?lang=he` on index.html and
+  drop.html overrides the saved choice (the default is Hebrew). drop.html carries
+  the same Google Analytics tag as index.html.
+
 - **drop.html** (3D water drop, 2026-12-28) is hand-made: Three.js from a CDN, no
   build step. `js/drop-route.js` chains the route from `data/*.js` by file name,
   feature index and tunnel name, so **after a QGIS re-export** check the

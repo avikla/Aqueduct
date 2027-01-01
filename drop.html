@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VPWGKNPQMD"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-VPWGKNPQMD');
+</script>
 <link rel="stylesheet" href="css/leaflet.css">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
 <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
@@ -91,6 +98,9 @@ const T = {
 // Same setting as the main page (index.html), which starts in Hebrew.
 let lang = 'he';
 try { lang = localStorage.getItem('siteLang') === 'en' ? 'en' : 'he'; } catch (e) {}
+// ?lang=en or ?lang=he in a shared link wins over the saved choice
+const asked = /[?&]lang=(en|he)\b/.exec(location.search);
+if (asked) { lang = asked[1]; try { localStorage.setItem('siteLang', lang); } catch (e) {} }
 const t = k => T[lang][k];
 const $ = id => document.getElementById(id);
 
