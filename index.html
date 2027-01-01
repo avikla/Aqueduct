@@ -27,13 +27,13 @@
         <meta property="og:title" content="Ancient Water Systems of Jerusalem and Herodium">
         <meta property="og:description" content="Interactive map and research summary of Jerusalem's ancient water systems: the Gihon-Siloah tunnels and pools, 79km of aqueducts via Solomon's Pools, and the water supply to Herodium.">
         <meta property="og:url" content="https://jerusalem.meteor.co.il/">
-        <meta property="og:image" content="https://jerusalem.meteor.co.il/og-image.png?v=2">
+        <meta property="og:image" content="https://jerusalem.meteor.co.il/og-image.png?v=3">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Ancient Water Systems of Jerusalem and Herodium">
         <meta name="twitter:description" content="Interactive map and research summary of Jerusalem's ancient water systems: the Gihon-Siloah tunnels and pools, 79km of aqueducts via Solomon's Pools, and the water supply to Herodium.">
-        <meta name="twitter:image" content="https://jerusalem.meteor.co.il/og-image.png?v=2">
+        <meta name="twitter:image" content="https://jerusalem.meteor.co.il/og-image.png?v=3">
         <title>Jerusalem Aqueducts, Gihon Spring &amp; Herodium Water | אמות המים לירושלים</title>
         <script type="application/ld+json">
         {
@@ -44,7 +44,7 @@
               "@id": "https://jerusalem.meteor.co.il/#website",
               "name": "Ancient Water Systems of Jerusalem and Herodium",
               "url": "https://jerusalem.meteor.co.il/",
-              "image": "https://jerusalem.meteor.co.il/og-image.png?v=2",
+              "image": "https://jerusalem.meteor.co.il/og-image.png?v=3",
               "description": "Interactive map and research summary of Jerusalem's ancient water systems: the Gihon-Siloah tunnels and pools, 79km of aqueducts via Solomon's Pools, and the water supply to Herodium.",
               "author": {
                 "@type": "Person",
@@ -691,6 +691,9 @@
          };
          var saved = 'he';
          try { saved = localStorage.getItem('siteLang') || 'he'; } catch (e) {}
+         // ?lang=en or ?lang=he in a shared link wins over the saved choice
+         var asked = /[?&]lang=(en|he)\b/.exec(location.search);
+         if (asked) { saved = asked[1]; }
          applyLang(saved);
      })();
      </script>
