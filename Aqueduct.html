@@ -70,6 +70,9 @@
             #map:has(.leaflet-control-layers-expanded) #abstract { visibility: hidden; }
             .abstractUncollapsed { max-width: calc(100vw - 40px); max-height: calc(100vh - 60px); overflow-y: auto; box-sizing: border-box; }
         }
+                .system-flash { animation: system-flash 0.7s ease-in-out 3 both; }
+        @keyframes system-flash { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { .system-flash { animation: none; } }
         </style>
         <title>Jerusalem Water System</title>
     </head>
@@ -1461,6 +1464,27 @@
         });
         lay.addTo(map);
         // Called by the side panel in index.html: zoom to one water system, turning its layers on.
+        // A glow over the chosen system that blinks after the flight, so the click is visibly answered.
+        var flashLayer = null, flashTimers = [];
+        function flash(shapes, color) {
+            flashTimers.forEach(clearTimeout);
+            if (flashLayer) { map.removeLayer(flashLayer); flashLayer = null; }
+            if (!map.getPane('pane_flash')) {
+                map.createPane('pane_flash').style.zIndex = 590;
+                map.getPane('pane_flash').style.pointerEvents = 'none';
+            }
+            var style = {pane: 'pane_flash', interactive: false, color: color, weight: 14, opacity: 0.8, fillColor: color, fillOpacity: 0.5, className: 'system-flash'};
+            flashTimers = [setTimeout(function () {
+                flashLayer = L.geoJSON(shapes, {
+                    pane: 'pane_flash',
+                    interactive: false,
+                    style: function () { return style; },
+                    pointToLayer: function (feature, latlng) { return L.circleMarker(latlng, L.extend({radius: 9}, style)); }
+                }).addTo(map);
+            }, 1250), setTimeout(function () {
+                if (flashLayer) { map.removeLayer(flashLayer); flashLayer = null; }
+            }, 1250 + 2100)];
+        }
         window.showSystem = function (name, leftRoom) {
             var layers = {
                 gihon: [layer_GihonTunnels_17, layer_GihonWater_17],
@@ -1472,18 +1496,24 @@
             }[name];
             if (!layers) { return; }
             var bounds = L.latLngBounds([]);
+            var shapes = [];
             layers.forEach(function (layer) {
                 if (!map.hasLayer(layer)) { map.addLayer(layer); }
-                if (name !== 'pools') { bounds.extend(layer.getBounds()); return; }
-                layer.eachLayer(function (pool) { // the layer also holds Jerusalem's pools
-                    if (/Solomon/.test(pool.feature.properties['English Na'])) { bounds.extend(pool.getBounds()); }
+                layer.eachLayer(function (part) {
+                    // the pools layer also holds Jerusalem's pools
+                    if (name === 'pools' && !/Solomon/.test(part.feature.properties['English Na'])) { return; }
+                    if (part.getBounds) { bounds.extend(part.getBounds()); } else { bounds.extend(part.getLatLng()); }
+                    shapes.push(part.feature);
                 });
             });
             map.closePopup();
             // Deferred on purpose: run from the parent's call, L.Hash would resolve "#zoom/lat/lng"
             // against index.html and load the page inside the map frame.
             setTimeout(function () {
-                map.fitBounds(bounds, {paddingTopLeft: [50 + (leftRoom || 0), 40], paddingBottomRight: [30, 30]});
+                var view = {paddingTopLeft: [50 + (leftRoom || 0), 40], paddingBottomRight: [30, 30]};
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { map.fitBounds(bounds, view); }
+                else { view.duration = 1.2; map.flyToBounds(bounds, view); }
+                flash(shapes, {gihon: '#e8b400', pools: '#46b3d8', feeders: '#009688', lower: '#d32f2f', upper: '#42a5f5', herodium: '#e6007e'}[name]);
             }, 0);
         };
         function enhanceTooltip(selector, side, text) {

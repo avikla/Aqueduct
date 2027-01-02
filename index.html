@@ -217,6 +217,8 @@
         .systems { display: flex; flex-direction: column; border-top: 1px solid #dde4e4; }
         .system { display: flex; align-items: center; gap: 12px; padding: 9px 20px; border: 0; border-bottom: 1px solid #dde4e4; background: #fff; color: inherit; font-family: 'Trebuchet MS', Arial, sans-serif; text-align: start; cursor: pointer; }
         .system:hover { background: #f1f6f6; }
+        .system { transition: transform .15s; }
+        .system:active { transform: scale(.97); }
         .system[aria-pressed="true"] { background: #e3f1ef; }
         .system i { flex: none; width: 6px; height: 36px; border-radius: 3px; background: var(--c); }
         .system strong { display: block; font-size: 16px; }
@@ -239,6 +241,9 @@
         .card-body h2 { padding-inline-end: 34px; }
         h2[id], h3[id] { scroll-margin-top: 12px; }
         .map-links { display: none; }
+        .legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 20px; margin-bottom: 10px; }
+        html[lang="he"] .legend, html[lang="he"] .systems { direction: rtl; }
+        .legend > span > span:first-child { flex: none; box-sizing: border-box; }
         /* narrow or short screens: title, map, then the systems and card; the page scrolls normally */
         @media (max-width: 800px), (max-height: 500px) {
           .app { display: flex; flex-direction: column; height: auto; min-height: 0; }
@@ -251,11 +256,11 @@
           .waves { height: 12px; }
           .stage { display: contents; }
           .map-container { order: 2; flex: none; height: 62vh; height: 62svh; min-height: 300px; border-block: 1px solid #c5d0d0; }
-          .systems { order: 3; flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 10px 12px; border: 0; }
+          .systems { order: 3; gap: 8px; padding: 10px 12px; border: 0; }
           .system { gap: 8px; min-height: 44px; padding: 4px 12px; border: 1px solid #c5d0d0; border-radius: 8px; }
-          .system i { width: 10px; height: 10px; border-radius: 5px; }
+          .system i { width: 6px; height: 32px; }
           .system strong { font-size: 14px; }
-          .system small { display: none; }
+          .system small { font-size: 12px; }
           .card { order: 4; position: relative; left: auto; bottom: auto; width: auto; max-height: none; margin: 0 12px 12px; border: 1px solid #c5d0d0; box-shadow: none; }
           .card img { height: 190px; }
           .panel-foot { order: 5; }
@@ -351,7 +356,7 @@
 
 		<hr style="margin: 20px clamp(15px, 6vw, 100px); border: none; border-top: 1px solid #ccc;">
 
-		<div class="content-container" style="display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: center; margin-bottom: 10px;">
+		<div class="content-container legend">
 			<span style="display: inline-flex; align-items: center; gap: 6px;"><span style="display:inline-block;width:14px;height:14px;background:#009688;border-radius:2px;"></span><span data-en="Arrub aqueduct (41,308m)" data-he="אמת ערוב (41,308 מ׳)">Arrub aqueduct (41,308m)</span></span>
 			<span style="display: inline-flex; align-items: center; gap: 6px;"><span style="display:inline-block;width:14px;height:14px;background:#ab47bc;border-radius:2px;"></span><span data-en="Biyar tunnel (5,012m)" data-he="אמת ביאר (5,012 מ׳)">Biyar tunnel (5,012m)</span></span>
 			<span style="display: inline-flex; align-items: center; gap: 6px;"><span style="display:inline-block;width:14px;height:14px;background:#d32f2f;border-radius:2px;"></span><span data-en="Lower aqueduct (21,447m)" data-he="אמת המים התחתונה (21,447 מ׳)">Lower aqueduct (21,447m)</span></span>
