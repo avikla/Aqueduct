@@ -56,7 +56,8 @@ deployed as a static site via GitHub Pages with a custom domain.
   the map (title, map, then buttons on narrow screens). The six system
   buttons call `window.showSystem(name, leftRoom)` inside `Aqueduct.html`
   (**re-apply after QGIS re-export**, after `lay.addTo(map)`; update its layer
-  list if a layer is renamed). Keep its `setTimeout`: called straight from the
+  list if a layer is renamed). It flies there and blinks the chosen lines
+  (`flash()` plus the `.system-flash` rule). Keep its `setTimeout`: called straight from the
   parent page, `L.Hash` loads index.html inside the map frame. Card texts are
   in the script at the bottom of index.html; keep their numbers in step with
   the story text.
